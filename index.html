@@ -221,6 +221,12 @@ nav div{grid-template-columns:repeat(4,1fr)}
 .nb.on{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
 .nrow{display:block;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
 .ths{display:flex;gap:6px;margin-top:6px}.ths img{width:48px;height:48px;object-fit:cover;border-radius:10px}
+.phadd{width:76px;height:76px;border-radius:14px;border:1.5px dashed var(--mute);background:transparent;color:var(--mute);display:grid;place-items:center;align-content:center;gap:2px;font-size:12px;font-weight:600;cursor:pointer}
+.phadd svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.phwrap{margin-top:14px}.phwrap>.lbl{display:block}
+.fo .phs{justify-content:center;margin-top:4px}
+.fphs{background:var(--surf);border-radius:20px;box-shadow:var(--sh);padding:14px 16px;margin:12px 0}.fphs .ths{flex-wrap:wrap;margin-top:8px}
+.tcard .ths,.gph .ths{margin-top:8px;flex-wrap:wrap}.gph{padding:0 2px}
 .pi{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav div{grid-template-columns:repeat(5,1fr)}nav svg{padding:2px 10px}
 .fsum{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:16px 0 12px;padding:14px;background:var(--surf);border:1px solid var(--line);border-radius:20px}
@@ -995,7 +1001,7 @@ nav{background:color-mix(in srgb,var(--surf) 95%,transparent)}
   <button class="pgback" data-act="pgBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span>กลับ</span></button>
   <div class="row between" style="align-items:flex-start"><div><h2>โฟกัส</h2><p class="sub">เลือกโหมด ตั้งเวลา แล้วจดจ่อ · ครบ 25 นาทีขึ้นไป ได้ +1 เหรียญ</p></div><button class="btn sm" data-act="addFcat">+ โหมด</button></div>
   <button class="frun" id="f-run" data-act="openRun" hidden></button>
-  <div class="forest" id="f-forest"></div><div class="fsum"><div><b id="f-min">0</b> <span>นาทีวันนี้</span></div><div class="fwk" id="f-week"></div></div>
+  <div class="forest" id="f-forest"></div><div class="fsum"><div><b id="f-min">0</b> <span>นาทีวันนี้</span></div><div class="fwk" id="f-week"></div></div><div id="f-ph"></div>
   <div class="fgrid" id="f-grid"></div>
 </section>
 </main>
@@ -1079,7 +1085,7 @@ nav{background:color-mix(in srgb,var(--surf) 95%,transparent)}
 
 <dialog id="d-tool" class="full" aria-labelledby="tl-title">
   <div class="dh"><button class="ib" data-act="toolBack" aria-label="กลับ"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><h3 id="tl-title"></h3><button class="btn sm pri" id="tl-add" data-act="toolAdd">+</button></div>
-  <div class="db" id="tl-body"></div>
+  <div class="db" id="tl-body"></div><input type="file" id="t-file" accept="image/*" multiple hidden>
 </dialog>
 
 <dialog id="d-remind" class="full" aria-labelledby="rm-title">
@@ -1158,7 +1164,7 @@ nav{background:color-mix(in srgb,var(--surf) 95%,transparent)}
 <dialog id="d-focus" class="full" aria-labelledby="fo-title">
   <div class="dh"><h3 id="fo-title"></h3><button class="ib" data-act="close" aria-label="ปิด"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="db fo"><div class="fring" id="fo-hold" role="button" tabindex="0" aria-label="กดค้างเพื่อเริ่มหรือพักโฟกัส"><svg viewBox="0 0 200 200"><circle class="bg" cx="100" cy="100" r="90"/><circle class="fg" id="fo-ring" cx="100" cy="100" r="90" stroke-dasharray="565.5" stroke-dashoffset="0"/><circle class="hold" cx="100" cy="100" r="98" stroke-dasharray="615.8"/></svg></div><div class="ft" id="fo-time">25:00</div>
-  <div class="seg" id="fo-dur" role="group" aria-label="ระยะเวลา"></div><div class="fgr" id="fo-gr"><span id="fo-grl">If I leave the app, focus stops after</span><div class="seg" id="fo-grace" role="group" aria-labelledby="fo-grl"></div></div><p class="fhint" id="fo-msg"></p></div>
+  <div class="seg" id="fo-dur" role="group" aria-label="ระยะเวลา"></div><div class="fgr" id="fo-gr"><span id="fo-grl">If I leave the app, focus stops after</span><div class="seg" id="fo-grace" role="group" aria-labelledby="fo-grl"></div></div><p class="fhint" id="fo-msg"></p><div class="phs" id="fo-ph" role="group" aria-label="Focus photos" hidden></div><input type="file" id="fo-file" accept="image/*" multiple hidden></div>
   <div class="df"><button class="btn" id="fo-stop" data-act="stopF">หยุด</button><button class="btn pri" id="fo-go" data-act="goF">เริ่มโฟกัส</button></div>
 </dialog>
 <dialog id="d-fcat" aria-labelledby="fc-title">
@@ -1409,6 +1415,14 @@ function notesBlock(h){
   return `<div style="margin-top:22px"><span class="lbl">${tr('ประวัติบันทึก','Note history')}</span></div>`+(ds.length?ds.map(d=>{const e=h.notes[d];return `<button class="nrow" data-act="noteAt" data-id="${h.id}" data-d="${d}"><div class="m">${dlabel(d)}</div>${e.text?`<div>${esc(e.text.slice(0,140))}</div>`:''}${e.photos.length?`<div class="ths">${e.photos.map(u=>`<img src="${esc(u)}" alt="">`).join('')}</div>`:''}</button>`}).join(''):`<p class="m" style="margin:10px 0">${tr('ยังไม่มีบันทึก','No notes yet')}</p>`);
 }
 const PEN='<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',CAM='<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4 4 3 3-2 4 3"/></svg>';
+const PHMAX=3;
+const phStrip=(a,rm,add)=>a.map((u,i)=>`<div class="ph"><img src="${esc(u)}" alt="${tr('รูปที่','Photo')} ${i+1}"><button data-act="${rm}" data-id="${i}" aria-label="${tr('ลบรูปที่','Remove photo')} ${i+1}">×</button></div>`).join('')+(a.length<PHMAX?`<button class="phadd" data-act="${add}" aria-label="${tr('แนบรูป','Attach photo')}">${CAM}<span aria-hidden="true">${tr('แนบรูป','Photo')}</span></button>`:'');
+const thumbs=a=>a&&a.length?`<span class="ths" aria-hidden="true">${a.map(u=>`<img src="${esc(u)}" alt="">`).join('')}</span><span class="vh">${tr(`รูป ${a.length} รูป`,`${a.length} photo${a.length>1?'s':''}`)}</span>`:'';
+let tPh=[],tPhKey=null;
+const tPhInit=(k,a)=>{if(tPhKey!==k){tPhKey=k;tPh=[...(a||[])]}};
+const PHBOX=()=>`<div class="phwrap"><span class="lbl" id="t-phl">${tr('รูปภาพ','Photos')} · ${tr('สูงสุด 3 รูป','up to 3')}</span><div class="phs" id="t-ph" role="group" aria-labelledby="t-phl">${phStrip(tPh,'tRmPh','tPickPh')}</div></div>`;
+function renderTPh(){const el=$('t-ph');if(el)el.innerHTML=phStrip(tPh,'tRmPh','tPickPh')}
+async function addPhotos(files,arr){const fs=[...files].slice(0,PHMAX-arr.length);let n=0;for(const f of fs){try{arr.push(await shrink(f));n++}catch(err){toast(tr('เปิดรูปนี้ไม่ได้','Couldn\'t open this image'),true)}}return n}
 function noteCard(h){
   const e=h.notes[sel]||{text:'',photos:[]},has=e.text||e.photos.length;
   return `<div class="ncard"><div class="row between"><span class="lbl">${tr('บันทึก','Note')} · ${dlabel(sel)}</span>${has?`<span class="m" style="color:var(--acc)">✓ ${tr('บันทึกแล้ว','Saved')}</span>`:''}</div>
@@ -1428,7 +1442,7 @@ function renderFocus(){
   const days=[6,5,4,3,2,1,0].map(i=>{const d=addDays(t,-i);return[d,ss.filter(x=>x.d===d).reduce((a,x)=>a+x.m,0)]}),mx=Math.max(1,...days.map(x=>x[1]));
   $('f-week').innerHTML=days.map(([d,m])=>`<div title="${m} ${tr('นาที','min')}"><i class="${m?'':'z'}" style="height:${Math.max(3,Math.round(m/mx*26))}px"></i>${WD[parse(d).getDay()]}</div>`).join('');
   $('f-grid').innerHTML=fcats().map(c=>`<div class="fw1"><button class="fc" style="--c:${c[3]}" data-hold="${esc(c[0])}" aria-label="${tr('เริ่มโฟกัส','Start focus')}: ${esc(c[1])}"><span class="fe">${esc(c[2])}</span><span class="fb"><span><span class="fn">${esc(c[1])}</span><span class="fm">${per[c[0]]?per[c[0]]+tr(' นาที',' min'):''}</span></span></span></button>${c[4]?`<button class="fx" data-act="rmFcat" data-id="${esc(c[0])}" aria-label="${tr('ลบโหมด','Delete mode')} ${esc(c[1])}">×</button>`:''}</div>`).join('');
-  updateRun();renderForest();
+  updateRun();renderForest();renderFocusPhotos(td);
 }
 function updateRun(){const r=state.focusRun,b=$('f-run');b.hidden=!r;if(r){const c=fCat(r.c);b.textContent=`${c[2]} ${tr('กำลังโฟกัส','Focusing:')} ${c[1]} · ${mmss(fLeft())}${r.end?'':tr(' (พัก)',' (paused)')} — ${tr('แตะเพื่อเปิด','tap to open')}`}}
 function fLeft(){const r=state.focusRun;return r?(r.end?Math.max(0,r.end-Date.now()):r.left):fMin*60000}
@@ -1437,15 +1451,19 @@ const AP_C={y:['#F2C14E','#B8860B'],r:['#E23A3A','#A9232A'],g:['#C4E04E','#86A92
 const miniTree=(dead,ac)=>dead?`<svg viewBox="0 0 26 34" aria-hidden="true"><path d="M13 33V12M13 24l-6-5M13 20l5-5M13 16l-4-4" stroke="#8C7262" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`
   :`<svg viewBox="0 0 26 34" aria-hidden="true"><path d="M11 33l1-10h2l1 10z" fill="#B98A4F"/><circle cx="8" cy="18" r="6" fill="#4C9630"/><circle cx="18" cy="18" r="6" fill="#4C9630"/><circle cx="13" cy="11" r="8" fill="#5DAA3A"/><circle cx="11" cy="9" r="4.5" fill="#7CC44F"/><circle cx="9" cy="18" r="2.2" fill="${(AP_C[ac]||AP_C.r)[0]}"/><circle cx="17" cy="15" r="2.2" fill="${(AP_C[ac]||AP_C.r)[0]}"/></svg>`;
 var fDone=false,fDead=false;
+let fLastS=null,fPhK='';
+function fPhArr(mk){const r=state.focusRun;if(r){if(mk&&!r.photos)r.photos=[];return r.photos||[]}if(fDone&&fLastS){if(mk&&!fLastS.photos)fLastS.photos=[];return fLastS.photos||[]}return null}
+function renderFocusPh(){const el=$('fo-ph');if(!el)return;const a=fPhArr(),k=a?a.length+'|'+a.map(u=>u.length).join(','):'';if(k===fPhK)return;fPhK=k;el.hidden=!a;el.innerHTML=a?phStrip(a,'fRmPh','fPickPh'):''}
+function renderFocusPhotos(td){const el=$('f-ph');if(!el)return;const ph=td.flatMap(x=>(x.photos||[]).map(u=>[u,x]));el.className=ph.length?'fphs':'';el.innerHTML=ph.length?`<b>${tr('รูปจากการโฟกัสวันนี้','Today\'s focus photos')}</b><div class="ths">${ph.map(([u,x])=>`<img src="${esc(u)}" alt="${esc(fCat(x.c)[1])}${x.m?' · '+x.m+' '+tr('นาที','min'):''}">`).join('')}</div>`:''}
 function renderFocusUI(){
   const r=state.focusRun,total=r?r.total:fMin*60000,left=fLeft();
   $('fo-time').textContent=mmss(left);$('fo-ring').style.strokeDashoffset=565.5*(1-(total?left/total:1));
-  $('fo-dur').hidden=$('fo-gr').hidden=!!r;
+  $('fo-dur').hidden=$('fo-gr').hidden=!!r;renderFocusPh();
   if(!r){const g=fGrace(),dk=fMin+'|'+g;if($('fo-dur').dataset.k!==dk){$('fo-dur').dataset.k=dk;
     $('fo-dur').innerHTML=[15,25,45,60].map(m=>`<button data-act="fdur" data-id="${m}" aria-pressed="${m===fMin}">${m} min</button>`).join('');
     $('fo-grace').innerHTML=[[10000,'10 s'],[60000,'1 min'],[0,'Never']].map(([v,l])=>`<button data-act="fgrace" data-id="${v}" aria-pressed="${v===g}">${l}</button>`).join('')}}
   $('fo-stop').hidden=!r;$('fo-go').textContent=!r?tr('เริ่มโฟกัส','Start'):r.end?tr('พักชั่วคราว','Pause'):tr('ทำต่อ','Resume');
-  $('fo-msg').textContent=fDead&&!r?tr('หยุดโฟกัสแล้ว เพราะออกจากแอประหว่างโฟกัส · กดค้างเพื่อเริ่มใหม่','Focus stopped because you left the app · long-press to start again'):!r?(fGrace()?tr('กดค้างที่วงเพื่อเริ่ม · อยู่ในแอประหว่างโฟกัส','Long-press the timer to start · stay in the app while you focus'):tr('กดค้างที่วงเพื่อเริ่ม','Long-press the timer to start')):r.end?tr('กำลังโฟกัส… กดค้างที่วงเพื่อพัก','Focusing… long-press the timer to pause'):tr('พักอยู่ · กดค้างที่วงเพื่อทำต่อ','Paused · long-press the timer to resume');
+  $('fo-msg').textContent=fDead&&!r?tr('หยุดโฟกัสแล้ว เพราะออกจากแอประหว่างโฟกัส · กดค้างเพื่อเริ่มใหม่','Focus stopped because you left the app · long-press to start again'):fDone&&!r?tr('โฟกัสครบแล้ว · แนบรูปได้ หรือกดค้างเพื่อเริ่มใหม่','Session complete · attach a photo or long-press to start again'):!r?(fGrace()?tr('กดค้างที่วงเพื่อเริ่ม · อยู่ในแอประหว่างโฟกัส','Long-press the timer to start · stay in the app while you focus'):tr('กดค้างที่วงเพื่อเริ่ม','Long-press the timer to start')):r.end?tr('กำลังโฟกัส… กดค้างที่วงเพื่อพัก','Focusing… long-press the timer to pause'):tr('พักอยู่ · กดค้างที่วงเพื่อทำต่อ','Paused · long-press the timer to resume');
 }
 function openFocus(id){
   const r=state.focusRun;fDone=false;fDead=false;fSel=r?r.c:id;fMin=state.focus.min;
@@ -1465,14 +1483,14 @@ function fBack(){const r=state.focusRun;if(!r||!r.away)return;const a=r.away;del
   const G=fGrace();if(!G||Date.now()-a<=G){save();if(r.end<=Date.now())finishFocus();return}
   if(r.end<=a+G){finishFocus();return}
   killTree()}
-function killTree(){const r=state.focusRun;if(!r)return;state.focus.trees.push({d:today(),c:r.c,m:Math.round(r.total/60000),dead:1});
+function killTree(){const r=state.focusRun;if(!r)return;if(r.photos&&r.photos.length)logFocus(0);state.focus.trees.push({d:today(),c:r.c,m:Math.round(r.total/60000),dead:1});
   state.focusRun=null;fDead=true;fDone=false;clearInterval(ftick);document.title='HabitFlow';save();renderFocus();if($('d-focus').open)renderFocusUI();
   toast(tr('หยุดโฟกัสแล้ว เพราะออกจากแอประหว่างโฟกัส','Focus stopped — you left the app during focus'),true)}
 function renderForest(){const el=$('f-forest');if(!el)return;const t=today(),all=state.focus.trees,td=all.filter(x=>x.d===t),ok=td.filter(x=>!x.dead).length,dd=td.length-ok,tot=all.filter(x=>!x.dead).length,MAX=30;
   el.innerHTML=`<div class="fh"><b>${UI.apple} ${tr('ป่าของวันนี้','Today\'s forest')}</b><small>${tr(`${ok} ต้น${dd?` · เหี่ยว ${dd}`:''} · รวม ${tot} ต้น`,`${ok} tree${ok===1?'':'s'}${dd?` · ${dd} withered`:''} · ${tot} total`)}</small></div>`+
    (td.length?`<div class="ft2" role="img" aria-label="${tr(`ปลูกสำเร็จ ${ok} ต้น เหี่ยว ${dd} ต้น`,`${ok} grown, ${dd} withered`)}">${td.slice(-MAX).map(x=>miniTree(x.dead,x.ac)).join('')}${td.length>MAX?`<span class="more">+${td.length-MAX}</span>`:''}</div>`
    :`<p class="emp">${tr('ยังไม่มีต้นไม้วันนี้ · กดค้างที่โหมดด้านล่างเพื่อปลูกต้นแรก','No trees yet today · long-press a mode below to plant your first')}</p>`)}
-function logFocus(m){state.focus.sessions.push({d:today(),c:state.focusRun.c,m,t:new Date().toISOString()})}
+function logFocus(m){const r=state.focusRun,x={d:today(),c:r.c,m,t:new Date().toISOString()};if(r.photos&&r.photos.length)x.photos=[...r.photos];state.focus.sessions.push(x);fLastS=x}
 function finishFocus(){
   const r=state.focusRun;if(!r)return;const m=Math.round(r.total/60000);let msg=tr(`โฟกัส ${fCat(r.c)[1]} ครบ ${m} นาที`,`${fCat(r.c)[1]}: ${m} min done`);
   fAc=r.ac||fAc;logFocus(m);state.focus.trees.push({d:today(),c:r.c,m,ac:fAc});if(m>=25){pay(1);msg+=tr(' +1 เหรียญ',' +1 coin')}
@@ -1799,47 +1817,47 @@ function renderTool(){
 function renderTool_(k,b){
   $('tl-add').hidden=k==='overview'||k==='journal'||toolEdit!==null;$('tl-add').textContent='+ '+tr('เพิ่ม','Add');
   if(k==='notes'){
-    if(toolEdit!==null){const n=state.notesList.find(x=>x.id===toolEdit)||{title:'',text:''};
-      b.innerHTML=`<input class="in ti" id="t-title" maxlength="80" placeholder="${tr('หัวข้อ','Title')}" value="${esc(n.title)}"><textarea class="in ta" id="t-text" maxlength="5000" placeholder="${tr('เขียนโน้ต…','Write a note…')}">${esc(n.text)}</textarea>${toolBtns(toolEdit!=='new')}`;return}
-    const ns=[...state.notesList].sort((a,c)=>c.updated.localeCompare(a.updated));
-    b.innerHTML=ns.length?`<div class="tlist">${ns.map(n=>`<button class="tcard" data-act="tOpen" data-id="${n.id}"><b>${esc(n.title||tr('ไม่มีหัวข้อ','Untitled'))}</b><span>${esc(n.text.slice(0,120))}</span><small>${fdate(n.updated)}</small></button>`).join('')}</div>`:empty(tr('ยังไม่มีโน้ต กด + เพิ่ม เพื่อเริ่มจด','No notes yet — tap + Add'));
+    if(toolEdit!==null){const n=state.notesList.find(x=>x.id===toolEdit)||{title:'',text:''};tPhInit('n:'+toolEdit,n.photos);
+      b.innerHTML=`<input class="in ti" id="tt-title" maxlength="80" placeholder="${tr('หัวข้อ','Title')}" value="${esc(n.title)}"><textarea class="in ta" id="t-text" maxlength="5000" placeholder="${tr('เขียนโน้ต…','Write a note…')}">${esc(n.text)}</textarea>${PHBOX()}${toolBtns(toolEdit!=='new')}`;return}
+    tPhKey=null;const ns=[...state.notesList].sort((a,c)=>c.updated.localeCompare(a.updated));
+    b.innerHTML=ns.length?`<div class="tlist">${ns.map(n=>`<button class="tcard" data-act="tOpen" data-id="${n.id}"><b>${esc(n.title||tr('ไม่มีหัวข้อ','Untitled'))}</b><span>${esc(n.text.slice(0,120))}</span>${thumbs(n.photos)}<small>${fdate(n.updated)}</small></button>`).join('')}</div>`:empty(tr('ยังไม่มีโน้ต กด + เพิ่ม เพื่อเริ่มจด','No notes yet — tap + Add'));
   }else if(k==='goals'){
-    if(toolEdit!==null){const g=state.goals.find(x=>x.id===toolEdit)||{title:'',e:'🎯',target:10,cur:0,unit:'',due:''};
-      b.innerHTML=`<div class="g2" style="grid-template-columns:70px 1fr"><label class="f"><span>${tr('อีโมจิ','Emoji')}</span><input class="in" id="t-e" value="${esc(g.e)}" maxlength="4" style="text-align:center"></label><label class="f"><span>${tr('เป้าหมาย','Goal')}</span><input class="in" id="t-title" maxlength="60" value="${esc(g.title)}" placeholder="${tr('เช่น อ่านหนังสือให้ครบ 12 เล่ม','e.g. Read 12 books')}"></label></div>
+    if(toolEdit!==null){const g=state.goals.find(x=>x.id===toolEdit)||{title:'',e:'🎯',target:10,cur:0,unit:'',due:''};tPhInit('g:'+toolEdit,g.photos);
+      b.innerHTML=`<div class="g2" style="grid-template-columns:70px 1fr"><label class="f"><span>${tr('อีโมจิ','Emoji')}</span><input class="in" id="t-e" value="${esc(g.e)}" maxlength="4" style="text-align:center"></label><label class="f"><span>${tr('เป้าหมาย','Goal')}</span><input class="in" id="tt-title" maxlength="60" value="${esc(g.title)}" placeholder="${tr('เช่น อ่านหนังสือให้ครบ 12 เล่ม','e.g. Read 12 books')}"></label></div>
       <div class="g2"><label class="f"><span>${tr('ทำได้แล้ว','Progress')}</span><input class="in" id="t-cur" type="number" min="0" inputmode="decimal" value="${g.cur}"></label><label class="f"><span>${tr('เป้า','Target')}</span><input class="in" id="t-target" type="number" min="1" inputmode="decimal" value="${g.target}"></label></div>
-      <div class="g2"><label class="f"><span>${tr('หน่วย','Unit')}</span><input class="in" id="t-unit" maxlength="12" value="${esc(g.unit)}" placeholder="${tr('เล่ม, บาท, กม.','books, ฿, km')}"></label><label class="f"><span>${tr('กำหนดเสร็จ','Due date')}</span><input class="in" id="t-due" type="date" value="${esc(g.due)}"></label></div>${toolBtns(toolEdit!=='new')}`;return}
-    b.innerHTML=state.goals.length?`<div class="tlist">${state.goals.map(g=>{const p=Math.min(1,g.cur/g.target),dl=g.due?Math.ceil((parse(g.due)-parse(today()))/864e5):null;
+      <div class="g2"><label class="f"><span>${tr('หน่วย','Unit')}</span><input class="in" id="t-unit" maxlength="12" value="${esc(g.unit)}" placeholder="${tr('เล่ม, บาท, กม.','books, ฿, km')}"></label><label class="f"><span>${tr('กำหนดเสร็จ','Due date')}</span><input class="in" id="t-due" type="date" value="${esc(g.due)}"></label></div>${PHBOX()}${toolBtns(toolEdit!=='new')}`;return}
+    tPhKey=null;b.innerHTML=state.goals.length?`<div class="tlist">${state.goals.map(g=>{const p=Math.min(1,g.cur/g.target),dl=g.due?Math.ceil((parse(g.due)-parse(today()))/864e5):null;
       return `<div class="gcard${p>=1?' done':''}"><button class="gtop" data-act="tOpen" data-id="${g.id}"><span class="ge">${esc(g.e)}</span><span class="gt"><b>${esc(g.title)}</b><small>${g.cur} / ${g.target} ${esc(g.unit)}${dl!==null?' · '+(dl>0?tr(`อีก ${dl} วัน`,`${dl} days left`):dl===0?tr('ครบกำหนดวันนี้','Due today'):tr(`เลยกำหนด ${-dl} วัน`,`${-dl} days overdue`)):''}</small></span><span class="gp">${Math.round(p*100)}%</span></button>
-       <div class="gbar"><i style="width:${p*100}%"></i></div><div class="gst"><button class="btn sm" data-act="gStep" data-id="${g.id}" data-d="-1">−1</button><button class="btn sm pri" data-act="gStep" data-id="${g.id}" data-d="1">+1</button></div></div>`}).join('')}</div>`:empty(tr('ยังไม่มีเป้าหมาย กด + เพิ่ม เพื่อตั้งเป้าแรก','No goals yet — tap + Add'));
+       <div class="gbar"><i style="width:${p*100}%"></i></div>${g.photos&&g.photos.length?`<div class="gph">${thumbs(g.photos)}</div>`:''}<div class="gst"><button class="btn sm" data-act="gStep" data-id="${g.id}" data-d="-1">−1</button><button class="btn sm pri" data-act="gStep" data-id="${g.id}" data-d="1">+1</button></div></div>`}).join('')}</div>`:empty(tr('ยังไม่มีเป้าหมาย กด + เพิ่ม เพื่อตั้งเป้าแรก','No goals yet — tap + Add'));
   }else if(k==='journal'){
-    const d=toolEdit&&toolEdit!=='new'?toolEdit:today(),e=state.journal[d]||{text:'',m:''},q=JQ[parse(d).getDate()%JQ.length];jMood=e.m||'';
-    const past=Object.keys(state.journal).filter(x=>x!==d&&state.journal[x].text).sort().reverse();
+    const d=toolEdit&&toolEdit!=='new'?toolEdit:today(),e=state.journal[d]||{text:'',m:''},q=JQ[parse(d).getDate()%JQ.length];jMood=e.m||'';tPhInit('j:'+d,e.photos);
+    const past=Object.keys(state.journal).filter(x=>x!==d&&(state.journal[x].text||(state.journal[x].photos||[]).length)).sort().reverse();
     b.innerHTML=`<div class="jhead"><b>${dlabel(d)}</b><small>${tr(q[0],q[1])}</small></div>
      <div class="jm">${Object.keys(MOODS).map(m=>`<button data-act="jMood" data-id="${m}" aria-pressed="${jMood===m}" aria-label="${MOODS[m][1]}">${face(m,34)}</button>`).join('')}</div>
-     <textarea class="in ta" id="t-text" maxlength="5000" placeholder="${tr('เขียนเรื่องราวของวันนี้…','Write about your day…')}">${esc(e.text)}</textarea>${toolBtns(!!state.journal[d])}
-     ${past.length?`<h4>${tr('บันทึกก่อนหน้า','Earlier entries')}</h4><div class="tlist">${past.map(x=>{const j=state.journal[x];return `<button class="tcard" data-act="tOpen" data-id="${x}"><b>${j.m&&MOODS[j.m]?MOODS[j.m][0]+' ':''}${dlabel(x)}</b><span>${esc(j.text.slice(0,120))}</span></button>`}).join('')}</div>`:''}`;
+     <textarea class="in ta" id="t-text" maxlength="5000" placeholder="${tr('เขียนเรื่องราวของวันนี้…','Write about your day…')}">${esc(e.text)}</textarea>${PHBOX()}${toolBtns(!!state.journal[d])}
+     ${past.length?`<h4>${tr('บันทึกก่อนหน้า','Earlier entries')}</h4><div class="tlist">${past.map(x=>{const j=state.journal[x];return `<button class="tcard" data-act="tOpen" data-id="${x}"><b>${j.m&&MOODS[j.m]?MOODS[j.m][0]+' ':''}${dlabel(x)}</b><span>${esc(j.text.slice(0,120))}</span>${thumbs(j.photos)}</button>`}).join('')}</div>`:''}`;
   }else renderOverview(b);
 }
 const empty=t=>`<div class="empty">${t}</div>`;
 const toolBtns=del=>`<div class="tbtn">${del?`<button class="btn bad" data-act="tDel">${tr('ลบ','Delete')}</button>`:''}<button class="btn pri" data-act="tSave">${tr('บันทึก','Save')}</button></div>`;
 function toolSave(){
   const k=toolName,id=toolEdit==='new'?'t_'+Date.now():toolEdit,now=new Date().toISOString();
-  if(k==='notes'){const title=$('t-title').value.trim(),text=$('t-text').value.trim();if(!title&&!text){toast(tr('เขียนอะไรสักหน่อยก่อน','Write something first'),true);return}
-    const n=state.notesList.find(x=>x.id===id);if(n)Object.assign(n,{title,text,updated:now});else state.notesList.push({id,title,text,updated:now});toolEdit=null}
-  else if(k==='goals'){const title=$('t-title').value.trim();if(!title){toast(tr('กรุณาตั้งชื่อเป้าหมาย','Please name your goal'),true);return}
-    const g={id,title,e:firstEmoji($('t-e').value)||'🎯',cur:Math.max(0,+$('t-cur').value||0),target:Math.max(1,+$('t-target').value||1),unit:$('t-unit').value.trim(),due:$('t-due').value};
+  if(k==='notes'){const title=$('tt-title').value.trim(),text=$('t-text').value.trim();if(!title&&!text&&!tPh.length){toast(tr('เขียนอะไรสักหน่อยก่อน','Write something first'),true);return}
+    const n=state.notesList.find(x=>x.id===id);if(n)Object.assign(n,{title,text,photos:[...tPh],updated:now});else state.notesList.push({id,title,text,photos:[...tPh],updated:now});toolEdit=null}
+  else if(k==='goals'){const title=$('tt-title').value.trim();if(!title){toast(tr('กรุณาตั้งชื่อเป้าหมาย','Please name your goal'),true);return}
+    const g={id,title,e:firstEmoji($('t-e').value)||'🎯',cur:Math.max(0,+$('t-cur').value||0),target:Math.max(1,+$('t-target').value||1),unit:$('t-unit').value.trim(),due:$('t-due').value,photos:[...tPh],updated:now};
     const i=state.goals.findIndex(x=>x.id===id);if(i>=0)state.goals[i]=g;else state.goals.push(g);toolEdit=null}
   else if(k==='journal'){const d=toolEdit&&toolEdit!=='new'?toolEdit:today(),text=$('t-text').value.trim();
-    if(!text&&!jMood)delete state.journal[d];else state.journal[d]={text,m:jMood,updated:now};toolEdit=null}
-  save();renderSettings();renderTool();haptic();toast(tr('บันทึกแล้ว','Saved'));
+    if(!text&&!jMood&&!tPh.length)delete state.journal[d];else state.journal[d]={text,m:jMood,photos:[...tPh],updated:now};toolEdit=null}
+  tPhKey=null;save();renderSettings();renderTool();haptic();toast(tr('บันทึกแล้ว','Saved'));
 }
 async function toolDel(){
   if(!await ask(tr('ลบรายการนี้?','Delete this item?'),tr('ลบ','Delete')))return;const k=toolName,id=toolEdit;
   if(k==='notes')state.notesList=state.notesList.filter(x=>x.id!==id);else if(k==='goals')state.goals=state.goals.filter(x=>x.id!==id);else delete state.journal[id&&id!=='new'?id:today()];
   state.tomb[k==='journal'?'j:'+(id&&id!=='new'?id:today()):id]=Date.now();
-  toolEdit=null;save();renderSettings();renderTool();toast(tr('ลบแล้ว','Deleted'));
+  toolEdit=null;tPhKey=null;save();renderSettings();renderTool();toast(tr('ลบแล้ว','Deleted'));
 }
-function goalStep(id,d){const g=state.goals.find(x=>x.id===id);if(!g)return;const was=g.cur>=g.target;g.cur=Math.max(0,+(g.cur+d).toFixed(2));save();renderTool();haptic();
+function goalStep(id,d){const g=state.goals.find(x=>x.id===id);if(!g)return;const was=g.cur>=g.target;g.cur=Math.max(0,+(g.cur+d).toFixed(2));g.updated=new Date().toISOString();save();renderTool();haptic();
   if(!was&&g.cur>=g.target){toast(tr(`สำเร็จเป้าหมาย "${g.title}" 🎉`,`Goal reached: "${g.title}" 🎉`));if(window.confetti)confetti({particleCount:40,spread:60,origin:{y:.7}})}}
 function renderOverview(b){
   const t=today(),hs=active(),D30=[...Array(30)].map((_,i)=>addDays(t,i-29)),D7=D30.slice(-7);
@@ -1911,8 +1929,8 @@ function mergeState(o){
   Object.entries(o.journal).forEach(([d,e])=>{a.journal[d]=newer(a.journal[d],e,'updated')});
   a.notesList=byId(a.notesList,o.notesList,(x,y)=>newer(x,y,'updated'));
   Object.assign(a.tomb,o.tomb||{});const T=a.tomb;a.notesList=a.notesList.filter(x=>!T[x.id]);a.rewards=a.rewards.filter(x=>!T[x.id]);Object.keys(a.journal).forEach(d=>{if(T['j:'+d]&&(!a.journal[d].updated||new Date(a.journal[d].updated)<T['j:'+d]))delete a.journal[d]});
-  a.goals=byId(a.goals,o.goals,(x,y)=>x.cur>=y.cur?x:y).filter(x=>!(a.tomb||{})[x.id]);
-  const fk=new Set(a.focus.sessions.map(x=>x.t+x.c));o.focus.sessions.forEach(x=>{if(!fk.has(x.t+x.c))a.focus.sessions.push(x)});
+  a.goals=byId(a.goals,o.goals,(x,y)=>x.cur!==y.cur?(x.cur>y.cur?x:y):newer(x,y,'updated')).filter(x=>!(a.tomb||{})[x.id]);
+  const fk=new Map(a.focus.sessions.map(x=>[x.t+x.c,x]));o.focus.sessions.forEach(x=>{const y=fk.get(x.t+x.c);if(!y)a.focus.sessions.push(x);else if(x.photos&&x.photos.length)y.photos=[...new Set([...(y.photos||[]),...x.photos])].slice(0,3)});
   a.focus.cats=byId(a.focus.cats,o.focus.cats,x=>x);
   Object.assign(a.bonusDays,o.bonusDays);o.groups.forEach(g=>{if(!a.groups.includes(g))a.groups.push(g)});
   a.coins=Math.max(a.coins,o.coins);a.totalEarned=Math.max(a.totalEarned,o.totalEarned);a.skips=Math.max(a.skips,o.skips);
@@ -2210,7 +2228,7 @@ const ACT={
     else if(r.end){r.left=Math.max(0,r.end-Date.now());r.end=0}else r.end=Date.now()+r.left;
     save();renderFocusUI();renderFocus()},
   stopF:async()=>{if(!state.focusRun)return;if(!await ask(tr('หยุดโฟกัส? เวลาที่ทำไปแล้ว (ถ้าเกิน 5 นาที) จะถูกบันทึก','Stop focusing? Time so far (5+ min) will be saved'),tr('หยุด','Stop')))return;
-    const r=state.focusRun;if(!r)return;const m=Math.floor((r.total-fLeft())/60000);if(m>=5)logFocus(m);
+    const r=state.focusRun;if(!r)return;const m=Math.floor((r.total-fLeft())/60000);if(m>=5)logFocus(m);else if(r.photos&&r.photos.length)logFocus(0);
     state.focusRun=null;clearInterval(ftick);document.title='HabitFlow';save();renderFocus();renderFocusUI();toast(m>=5?tr(`บันทึก ${m} นาที`,`Saved ${m} min`):tr('ยกเลิกแล้ว','Cancelled'))},
   addFcat:()=>{$('fc-name').value='';$('fc-e').value='⭐';$('d-fcat').showModal();$('fc-name').focus()},
   saveFcat:()=>{const n=$('fc-name').value.trim();if(!n){toast(tr('กรุณากรอกชื่อโหมด','Please enter a mode name'),true);return}
@@ -2221,8 +2239,8 @@ const ACT={
   week:n=>{sel=addDays(sel,+n);animList=true;renderWeek();renderHabits();if(tab==='stats')renderStats()},
   group:g=>{state.selectedGroup=g;store.set(KEY,JSON.stringify(state));renderGroups();renderHabits()},
   toolGo:k=>{toolName=k;toolEdit=null;renderTool()},
-  tool:k=>{if(k==='overview'&&!isPro()){openVip('stats');return}toolName=k;toolEdit=null;renderTool();$('d-tool').showModal()},toolSw:k=>{toolName=k;toolEdit=null;renderTool()},toolBack:()=>{if(toolEdit!==null){toolEdit=null;renderTool()}else $('d-tool').close()},toolAdd:()=>{toolEdit='new';renderTool()},
-  tSave:()=>toolSave(),tDel:()=>toolDel(),tOpen:id=>{toolEdit=id;renderTool()},gStep:(id,el)=>goalStep(id,+el.dataset.d),jMood:k=>{jMood=jMood===k?'':k;document.querySelectorAll('.jm button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===jMood))},
+  tool:k=>{if(k==='overview'&&!isPro()){openVip('stats');return}toolName=k;toolEdit=null;tPhKey=null;renderTool();$('d-tool').showModal()},toolSw:k=>{toolName=k;toolEdit=null;tPhKey=null;renderTool()},toolBack:()=>{if(toolEdit!==null){toolEdit=null;renderTool()}else $('d-tool').close()},toolAdd:()=>{toolEdit='new';renderTool()},
+  tSave:()=>toolSave(),tDel:()=>toolDel(),tOpen:id=>{toolEdit=id;renderTool()},tPickPh:()=>$('t-file').click(),tRmPh:i=>{tPh.splice(+i,1);renderTPh();const b=document.querySelector('#t-ph .phadd');if(b)b.focus()},fPickPh:()=>$('fo-file').click(),fRmPh:i=>{const a=fPhArr();if(!a)return;a.splice(+i,1);save();fPhK='';renderFocusUI();renderFocus();const b=document.querySelector('#fo-ph .phadd');if(b)b.focus()},gStep:(id,el)=>goalStep(id,+el.dataset.d),jMood:k=>{jMood=jMood===k?'':k;document.querySelectorAll('.jm button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===jMood))},
   openRemind:()=>{renderRemind();$('d-remind').showModal()},askNotif:async()=>{try{await Notification.requestPermission()}catch(e){}renderRemind()},icsOut,syncOut,syncIn:()=>$('s-file').click(),
   a11yOpen:()=>{const g=$('s-a11y'),o=g.hidden;g.hidden=!o;$('s-a11yb').setAttribute('aria-expanded',o);$('s-a11yc').textContent=o?'⌄':'›'},
   a11ySize:v=>{state.a11y.size=+v;save();applyA11y();haptic()},a11yT:k=>{state.a11y[k]=!state.a11y[k];save();applyA11y();haptic();if(k==='labels')renderHabits()},
@@ -2286,6 +2304,8 @@ $('nt-file').addEventListener('change',async e=>{
   for(const f of fs){try{notePh.push(await shrink(f))}catch(err){toast(tr('เปิดรูปนี้ไม่ได้','Couldn\'t open this image'),true)}}
   e.target.value='';renderPh();
 });
+$('t-file').addEventListener('change',async e=>{const n=await addPhotos(e.target.files,tPh);e.target.value='';renderTPh();if(n)toast(tr('แนบรูปแล้ว · กดบันทึกเพื่อเก็บ','Photo added · tap Save to keep it'))});
+$('fo-file').addEventListener('change',async e=>{const a=fPhArr(true);if(!a){e.target.value='';return}const n=await addPhotos(e.target.files,a);e.target.value='';save();fPhK='';renderFocusUI();renderFocus();if(n)toast(tr('แนบรูปแล้ว','Photo added'))});
 $('av-file').addEventListener('change',async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   try{state.profile.avatar=await shrink(f,256,.82,true);save();renderProfile();toast(tr('เปลี่ยนรูปโปรไฟล์แล้ว','Photo updated'))}catch(err){toast(tr('เปิดรูปนี้ไม่ได้','Couldn\'t open this image'),true)}
