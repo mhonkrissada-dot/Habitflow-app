@@ -894,28 +894,8 @@ body.onbon{overflow:hidden}body.onbon nav,body.onbon::after{display:none}
 #hbar{width:100%!important;transform:scaleX(0);transform-origin:left center;transition:transform .6s var(--spring)!important;will-change:transform}
 .hbt b{animation:sgrow .8s var(--ease) both!important;transform-origin:left center}@keyframes sgrow{from{transform:scaleX(0)}}
 nav{background:color-mix(in srgb,var(--surf) 95%,transparent)}
-/* ===== focus: plant a tree (grows with the timer, withers if you leave) ===== */
 .fo{flex:1;gap:14px}
 #fo-hold{width:min(74vw,280px);height:min(74vw,280px)}
-.fscene{position:absolute;inset:7%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,#FFF6D8 80%,var(--surf)),color-mix(in srgb,#F1E7B8 70%,var(--surf)))}
-[data-theme=dark] .fscene{background:radial-gradient(circle at 50% 35%,#1A2A20,#0F1913)}
-.fscene .soil{position:absolute;left:6%;right:6%;top:64%;height:44%;border-radius:0 0 50% 50%/0 0 100% 100%;background:linear-gradient(#7A4E2C,#5C3A20)}
-.fscene .lip{position:absolute;left:6%;right:6%;top:59%;height:11%;border-radius:50%;background:#9A6A3E}
-.fscene .ftree{position:absolute;left:0;right:0;bottom:36%;height:68%;display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
-.ftree svg{height:100%;width:auto;overflow:visible}
-.fring .fscene svg{transform:none}
-.ftree .tw{transform-box:view-box;transform-origin:100px 246px;transition:transform 1.2s cubic-bezier(.3,1.25,.5,1)}
-.ftree .tr{transform-box:fill-box;transform-origin:50% 0;transform:scale(0);opacity:0;transition:transform .7s cubic-bezier(.3,1.5,.5,1),opacity .3s}
-.ftree .tr.on{transform:none;opacity:1}
-.ftree .tr.bl{transform-origin:50% 60%}
-.ftree .ap{transform-box:fill-box;transform-origin:50% 0;transform:scale(0);opacity:0;transition:transform .6s cubic-bezier(.3,1.7,.5,1),opacity .25s}.ftree .ap.on{transform:none;opacity:1}
-.ftree.grow .tw>g{animation:sway 5s ease-in-out infinite;transform-box:view-box;transform-origin:100px 246px}
-@keyframes sway{50%{transform:rotate(1.2deg)}}
-.ftree.paused .tw{filter:saturate(.55)}
-.ftree.done .tw>g{animation:treepop .6s cubic-bezier(.3,1.6,.5,1)}
-@keyframes treepop{40%{transform:scale(1.06)}}
-.ftree.dead svg{animation:wilt .6s ease-out}@keyframes wilt{from{transform:translateY(4px);opacity:.3}}
-[data-motion=reduce] .ftree .tw>g,[data-motion=reduce] .ftree.dead svg{animation:none!important}
 #fo-time{position:static;inset:auto;display:block;font-size:60px;font-weight:300;letter-spacing:.03em;line-height:1;margin-top:2px}
 .forest{background:var(--surf);border-radius:20px;box-shadow:var(--sh);padding:14px 16px;margin:12px 0}
 .forest .fh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.forest .fh b{font-size:15px}.forest .fh small{color:var(--mute);font-size:12.5px}
@@ -1177,8 +1157,8 @@ nav{background:color-mix(in srgb,var(--surf) 95%,transparent)}
 
 <dialog id="d-focus" class="full" aria-labelledby="fo-title">
   <div class="dh"><h3 id="fo-title"></h3><button class="ib" data-act="close" aria-label="ปิด"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-  <div class="db fo"><div class="fring" id="fo-hold" role="button" tabindex="0" aria-label="กดค้างเพื่อเริ่มหรือพักโฟกัส"><svg viewBox="0 0 200 200"><circle class="bg" cx="100" cy="100" r="90"/><circle class="fg" id="fo-ring" cx="100" cy="100" r="90" stroke-dasharray="565.5" stroke-dashoffset="0"/><circle class="hold" cx="100" cy="100" r="98" stroke-dasharray="615.8"/></svg><div class="fscene" aria-hidden="true"><i class="soil"></i><i class="lip"></i><div class="ftree" id="fo-tree"></div></div></div><div class="ft" id="fo-time">25:00</div>
-  <div class="seg" id="fo-dur" role="group" aria-label="ระยะเวลา"></div><div class="fgr" id="fo-gr"><span id="fo-grl">If I leave the app, my tree withers after</span><div class="seg" id="fo-grace" role="group" aria-labelledby="fo-grl"></div></div><p class="fhint" id="fo-msg"></p></div>
+  <div class="db fo"><div class="fring" id="fo-hold" role="button" tabindex="0" aria-label="กดค้างเพื่อเริ่มหรือพักโฟกัส"><svg viewBox="0 0 200 200"><circle class="bg" cx="100" cy="100" r="90"/><circle class="fg" id="fo-ring" cx="100" cy="100" r="90" stroke-dasharray="565.5" stroke-dashoffset="0"/><circle class="hold" cx="100" cy="100" r="98" stroke-dasharray="615.8"/></svg></div><div class="ft" id="fo-time">25:00</div>
+  <div class="seg" id="fo-dur" role="group" aria-label="ระยะเวลา"></div><div class="fgr" id="fo-gr"><span id="fo-grl">If I leave the app, focus stops after</span><div class="seg" id="fo-grace" role="group" aria-labelledby="fo-grl"></div></div><p class="fhint" id="fo-msg"></p></div>
   <div class="df"><button class="btn" id="fo-stop" data-act="stopF">หยุด</button><button class="btn pri" id="fo-go" data-act="goF">เริ่มโฟกัส</button></div>
 </dialog>
 <dialog id="d-fcat" aria-labelledby="fc-title">
@@ -1454,37 +1434,18 @@ function updateRun(){const r=state.focusRun,b=$('f-run');b.hidden=!r;if(r){const
 function fLeft(){const r=state.focusRun;return r?(r.end?Math.max(0,r.end-Date.now()):r.left):fMin*60000}
 /* cartoon apple tree: leafy canopy clusters pop in as the session runs; apples (red or green, picked per round) appear near the end */
 const AP_C={y:['#F2C14E','#B8860B'],r:['#E23A3A','#A9232A'],g:['#C4E04E','#86A92B']};
-const TREE=(()=>{
-  const B=[[64,152,31,1],[136,152,31,2],[100,142,42,0],[72,114,34,3],[128,114,34,4],[100,88,37,5]];
-  const leaf=(x,y)=>`<path d="M${x-5} ${y}q5 6 10 0" stroke="#3F822B" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".55"/>`;
-  const blob=([x,y,r,i])=>`<g class="tr bl" data-i="${i}"><circle cx="${x}" cy="${y+5}" r="${r}" fill="#3D7A28"/><circle cx="${x}" cy="${y}" r="${r}" fill="#5DAA3A"/><circle cx="${x-r*.22}" cy="${y-r*.3}" r="${r*.58}" fill="#7CC44F"/>${leaf(x-r*.35,y+r*.2)}${leaf(x+r*.35,y-r*.05)}${leaf(x+r*.05,y+r*.5)}${leaf(x-r*.1,y-r*.55)}</g>`;
-  const A=[[72,160],[130,148],[102,124],[82,98]];
-  const apple=([x,y],i)=>`<g class="ap" data-i="${i}"><path d="M${x} ${y-11}q1-5 4-7" stroke="#6B3E1E" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M${x+2} ${y-14}q7-5 11 0q-6 5-11 0z" fill="#4E9A2E"/><circle cx="${x}" cy="${y}" r="12" fill="var(--ap)"/><path d="M${x+2} ${y+11}a12 12 0 0 0 9-10" stroke="var(--ap2)" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="${x-4.5}" cy="${y-4.5}" rx="3.8" ry="2.8" fill="#fff" opacity=".55"/></g>`;
-  return `<svg viewBox="0 0 200 260"><g class="tw"><g>
-    <path d="M86 248c3-30 5-62 6-96h16c1 34 3 66 6 96z" fill="#C99A5B"/><path d="M100 152h8c1 34 3 66 6 96h-14z" fill="#A97B43"/>
-    <path d="M74 248q10-4 16-14l2 14zM126 248q-10-4-16-14l-2 14z" fill="#B78748"/>
-    ${B.map(blob).join('')}${A.map(apple).join('')}</g></g></svg>`})();
-var fAc=Math.random()<.5?'r':'g';
-const DEADTREE=`<svg viewBox="0 0 200 260"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M100 248V120" stroke="#6E5240" stroke-width="12"/><path d="M100 196l-34-30M66 166l-10-22M100 176l30-28M130 148l4-22M100 150l-22-26M78 124l-4-18M100 138l18-24M118 114l14-6" stroke="#7D6250" stroke-width="7"/><path d="M90 248q-14 0-22 6M110 248q14 0 22 6" stroke="#6E5240" stroke-width="6"/></g><circle cx="70" cy="250" r="3" fill="#F3EDE4"/><circle cx="132" cy="252" r="3" fill="#F3EDE4"/></svg>`;
 const miniTree=(dead,ac)=>dead?`<svg viewBox="0 0 26 34" aria-hidden="true"><path d="M13 33V12M13 24l-6-5M13 20l5-5M13 16l-4-4" stroke="#8C7262" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`
   :`<svg viewBox="0 0 26 34" aria-hidden="true"><path d="M11 33l1-10h2l1 10z" fill="#B98A4F"/><circle cx="8" cy="18" r="6" fill="#4C9630"/><circle cx="18" cy="18" r="6" fill="#4C9630"/><circle cx="13" cy="11" r="8" fill="#5DAA3A"/><circle cx="11" cy="9" r="4.5" fill="#7CC44F"/><circle cx="9" cy="18" r="2.2" fill="${(AP_C[ac]||AP_C.r)[0]}"/><circle cx="17" cy="15" r="2.2" fill="${(AP_C[ac]||AP_C.r)[0]}"/></svg>`;
-var fDone=false,fDead=false,fTreeK='';
-function renderTree(r,total,left){const el=$('fo-tree');if(!el)return;const dead=fDead&&!r;
-  if(el.dataset.kind!==(dead?'d':'t')){el.dataset.kind=dead?'d':'t';el.innerHTML=dead?DEADTREE:TREE;fTreeK=''}el.classList.toggle('dead',dead);if(dead)return;
-  const p=fDone?1:r?Math.min(1,Math.max(0,1-left/(total||1))):0,n=fDone?6:1+Math.min(5,Math.floor(p*6)),sc=(.32+.68*p).toFixed(3);
-  const k=n+'|'+sc+'|'+(r?r.end?'g':'p':'')+(fDone?'d':'')+((r&&r.ac)||fAc)+(p>=.66?Math.floor(p*25):0);if(k===fTreeK)return;fTreeK=k;
-  const ac=AP_C[(r&&r.ac)||fAc]||AP_C.r,na=fDone?4:p>=.92?3:p>=.8?2:p>=.66?1:0;el.style.setProperty('--ap',ac[0]);el.style.setProperty('--ap2',ac[1]);
-  el.querySelector('.tw').style.transform=`scale(${sc})`;el.querySelectorAll('.tr').forEach(t=>t.classList.toggle('on',+t.dataset.i<n));el.querySelectorAll('.ap').forEach(t=>t.classList.toggle('on',+t.dataset.i<na));
-  el.classList.toggle('grow',!!(r&&r.end));el.classList.toggle('paused',!!(r&&!r.end));el.classList.toggle('done',fDone)}
+var fDone=false,fDead=false;
 function renderFocusUI(){
   const r=state.focusRun,total=r?r.total:fMin*60000,left=fLeft();
-  $('fo-time').textContent=mmss(left);$('fo-ring').style.strokeDashoffset=565.5*(1-(total?left/total:1));renderTree(r,total,left);
+  $('fo-time').textContent=mmss(left);$('fo-ring').style.strokeDashoffset=565.5*(1-(total?left/total:1));
   $('fo-dur').hidden=$('fo-gr').hidden=!!r;
   if(!r){const g=fGrace(),dk=fMin+'|'+g;if($('fo-dur').dataset.k!==dk){$('fo-dur').dataset.k=dk;
     $('fo-dur').innerHTML=[15,25,45,60].map(m=>`<button data-act="fdur" data-id="${m}" aria-pressed="${m===fMin}">${m} min</button>`).join('');
     $('fo-grace').innerHTML=[[10000,'10 s'],[60000,'1 min'],[0,'Never']].map(([v,l])=>`<button data-act="fgrace" data-id="${v}" aria-pressed="${v===g}">${l}</button>`).join('')}}
-  $('fo-stop').hidden=!r;$('fo-go').textContent=!r?tr('ปลูกต้นไม้','Plant'):r.end?tr('พักชั่วคราว','Pause'):tr('ทำต่อ','Resume');
-  $('fo-msg').textContent=fDead&&!r?'Your tree withered because you left the app · long-press to plant again':fDone&&!r?'Your apple tree is fully grown! Long-press to plant another':!r?(fGrace()?'Long-press the circle to plant · stay in the app while you focus':'Long-press the circle to plant'):r.end?tr('กำลังโฟกัส… กดค้างที่วงเพื่อพัก','Focusing… long-press the timer to pause'):tr('พักอยู่ · กดค้างที่วงเพื่อทำต่อ','Paused · long-press the timer to resume');
+  $('fo-stop').hidden=!r;$('fo-go').textContent=!r?tr('เริ่มโฟกัส','Start'):r.end?tr('พักชั่วคราว','Pause'):tr('ทำต่อ','Resume');
+  $('fo-msg').textContent=fDead&&!r?tr('หยุดโฟกัสแล้ว เพราะออกจากแอประหว่างโฟกัส · กดค้างเพื่อเริ่มใหม่','Focus stopped because you left the app · long-press to start again'):!r?(fGrace()?tr('กดค้างที่วงเพื่อเริ่ม · อยู่ในแอประหว่างโฟกัส','Long-press the timer to start · stay in the app while you focus'):tr('กดค้างที่วงเพื่อเริ่ม','Long-press the timer to start')):r.end?tr('กำลังโฟกัส… กดค้างที่วงเพื่อพัก','Focusing… long-press the timer to pause'):tr('พักอยู่ · กดค้างที่วงเพื่อทำต่อ','Paused · long-press the timer to resume');
 }
 function openFocus(id){
   const r=state.focusRun;fDone=false;fDead=false;fSel=r?r.c:id;fMin=state.focus.min;
@@ -1496,7 +1457,7 @@ function startTick(){clearInterval(ftick);ftick=setInterval(()=>{
   if(r.end&&r.end<=Date.now()){finishFocus();return}
   document.title=(r.end?mmss(fLeft())+' · ':'')+'HabitFlow';
   if($('d-focus').open)renderFocusUI();updateRun()},500)}
-/* leaving the app while focusing (not paused) for more than 10 s withers the tree */
+/* leaving the app while focusing (not paused) for longer than the grace time stops the session */
 const fGrace=()=>state.focus.grace===undefined?10000:state.focus.grace;
 document.addEventListener('visibilitychange',()=>{const r=state.focusRun;if(!r||!r.end)return;
   if(document.hidden){if(!r.away&&fGrace()){r.away=Date.now();save();flushSave()}}else fBack()});
@@ -1506,7 +1467,7 @@ function fBack(){const r=state.focusRun;if(!r||!r.away)return;const a=r.away;del
   killTree()}
 function killTree(){const r=state.focusRun;if(!r)return;state.focus.trees.push({d:today(),c:r.c,m:Math.round(r.total/60000),dead:1});
   state.focusRun=null;fDead=true;fDone=false;clearInterval(ftick);document.title='HabitFlow';save();renderFocus();if($('d-focus').open)renderFocusUI();
-  toast(tr('ต้นไม้เหี่ยวแล้ว เพราะออกจากแอประหว่างโฟกัส','Your tree withered — you left the app during focus'),true)}
+  toast(tr('หยุดโฟกัสแล้ว เพราะออกจากแอประหว่างโฟกัส','Focus stopped — you left the app during focus'),true)}
 function renderForest(){const el=$('f-forest');if(!el)return;const t=today(),all=state.focus.trees,td=all.filter(x=>x.d===t),ok=td.filter(x=>!x.dead).length,dd=td.length-ok,tot=all.filter(x=>!x.dead).length,MAX=30;
   el.innerHTML=`<div class="fh"><b>${UI.apple} ${tr('ป่าของวันนี้','Today\'s forest')}</b><small>${tr(`${ok} ต้น${dd?` · เหี่ยว ${dd}`:''} · รวม ${tot} ต้น`,`${ok} tree${ok===1?'':'s'}${dd?` · ${dd} withered`:''} · ${tot} total`)}</small></div>`+
    (td.length?`<div class="ft2" role="img" aria-label="${tr(`ปลูกสำเร็จ ${ok} ต้น เหี่ยว ${dd} ต้น`,`${ok} grown, ${dd} withered`)}">${td.slice(-MAX).map(x=>miniTree(x.dead,x.ac)).join('')}${td.length>MAX?`<span class="more">+${td.length-MAX}</span>`:''}</div>`
