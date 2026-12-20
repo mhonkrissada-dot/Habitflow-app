@@ -1113,13 +1113,217 @@ nav{background:color-mix(in srgb,var(--surf) 95%,transparent)}
 .wbars button.on i b{background:var(--acc)}
 .wbars button:disabled{opacity:.45;cursor:default}
 [data-motion=reduce] .wbars i b{transition:none}
+/* ===================== v6.0 · iOS minimal ===================== */
+html[data-theme=light],html:not([data-theme=dark]){--bg:#F2F2F7;--hd:#F2F2F7;--surf:#FFFFFF;--surf2:#FFFFFF;--soft:#EEEEF3;--line:#E5E5EA;--ink:#1C1C1E;--mute:#636366;--plus:#8E8E93;--plusI:#3A3A3C;--onacc:#fff;--coin:#B8860B;--bad:#D70015;--track:#E4E4E9;--sh:0 1px 2px rgba(0,0,0,.04);--navbg:rgba(255,255,255,.88);--good:#248A3D;color-scheme:light}
+html[data-theme=dark]{--bg:#000000;--hd:#000000;--surf:#1C1C1E;--surf2:#2C2C2E;--soft:#2C2C2E;--line:#38383A;--ink:#F2F2F7;--mute:#AEAEB2;--plus:#8E8E93;--plusI:#E5E5EA;--onacc:#000;--coin:#FFD60A;--bad:#FF6961;--track:#2C2C2E;--sh:none;--navbg:rgba(28,28,30,.9);--good:#30D158;color-scheme:dark}
+html[data-contrast=high][data-theme=light],html[data-contrast=high]:not([data-theme=dark]){--mute:#3A3A3C;--line:#8E8E93;--plus:#3A3A3C}
+html[data-contrast=high][data-theme=dark]{--mute:#E5E5EA;--line:#8E8E93;--plus:#D1D1D6;--surf:#000;--bg:#000}
+html,body{background:var(--bg)!important}
+body{color:var(--ink);font-size:16px}
+body::after{background:linear-gradient(to bottom,transparent,var(--bg) 55%)!important;height:calc(100px + env(safe-area-inset-bottom))!important}
+
+/* safe areas: no fixed header, content clears the notch / Dynamic Island */
+header.top{display:none!important}
+main{padding:calc(env(safe-area-inset-top) + 20px) max(16px,env(safe-area-inset-right)) calc(132px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))!important;max-width:560px}
+
+/* large titles */
+.ptitle{margin:0 2px 16px}
+.psub,.tdate{font-size:14px!important;font-weight:500!important;color:var(--mute)!important;margin:0}
+.ptitle h1,#t-title{font-size:34px!important;line-height:1.15!important;font-weight:700!important;letter-spacing:-.02em;margin:2px 0 0!important;color:var(--ink)!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+.sech{font-size:20px;font-weight:700;margin:26px 4px 12px;color:var(--ink)}
+
+/* Today title row with streak, coins and settings */
+#tab-habits .thead{display:flex!important;align-items:flex-start!important;justify-content:space-between;gap:10px;margin:0 2px 12px!important;padding:0!important;background:none!important}
+#tab-habits .thl{display:flex;flex-direction:column-reverse;min-width:0}
+.tdrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:20px}
+.tdate{position:relative;display:inline-flex;align-items:center;gap:2px;min-height:44px;margin:-12px 0}
+.tdate svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+.tback{min-height:44px;margin:-12px 0;color:var(--accT)!important;font-size:14px!important;font-weight:600}
+#thr .tools{display:flex!important;align-items:center;gap:8px;margin-top:4px}
+#thr .fl,#thr .coins{height:44px!important;min-width:44px;padding:0 12px!important;border-radius:22px!important;background:var(--surf)!important;color:var(--ink)!important;display:inline-flex!important;align-items:center;gap:5px;font-size:15px!important;font-weight:600!important;box-shadow:var(--sh)!important;border:0!important}
+#thr .fl svg,#thr .coins svg{width:18px!important;height:18px!important}
+#thr .gear{width:44px!important;height:44px!important;border-radius:50%!important;background:var(--surf)!important;color:var(--ink)!important;display:grid!important;place-items:center;box-shadow:var(--sh)!important}
+#thr .gear svg{width:21px;height:21px}
+
+/* week strip */
+#tab-habits .week{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:6px!important;margin:0 0 16px!important;padding:0!important;max-width:none!important}
+#tab-habits .week .wb{display:none!important}
+#tab-habits .week .day{min-height:64px!important;border:0!important;border-radius:16px!important;background:transparent!important;box-shadow:none!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px!important;padding:6px 0!important;color:var(--mute)!important}
+#tab-habits .week .day span{font-size:12px!important;font-weight:500!important;color:inherit!important}
+#tab-habits .week .day b{font-size:17px!important;font-weight:600!important;color:var(--ink)!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+#tab-habits .week .day .dd{width:5px;height:5px;border-radius:50%;background:transparent!important}
+#tab-habits .week .day .dd.on{background:var(--good)!important}
+#tab-habits .week .day[aria-pressed=true]{background:var(--ink)!important;color:var(--bg)!important}
+#tab-habits .week .day[aria-pressed=true] b{color:var(--bg)!important}
+#tab-habits .week .day[aria-pressed=true] .dd.on{background:var(--bg)!important}
+
+/* cards */
+.hc,.dcard,.kpi,#tab-habits .hero{background:var(--surf)!important;border:0!important;border-radius:20px!important;box-shadow:var(--sh)!important}
+.hc{padding:16px!important;margin:0 0 14px!important}
+.hc.flat{background:none!important;box-shadow:none!important;padding:0!important}
+.hch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.hch h2{font-size:18px!important;font-weight:700!important;margin:0;color:var(--ink);display:flex;align-items:center;gap:8px}
+.hcm{font-size:13px;color:var(--mute);margin:0}
+.lnk{min-height:44px;min-width:44px;padding:0 4px;color:var(--accT)!important;font-size:15px!important;font-weight:500!important;text-align:right}
+.pill2{background:var(--soft)!important;color:var(--ink)!important;font-size:12.5px!important}
+
+/* progress ring card */
+#tab-habits .hero.slim{display:grid!important;grid-template-columns:64px 1fr;align-items:center;gap:4px 16px;padding:16px!important;margin:0 0 14px!important}
+.pring{width:64px;height:64px;transform:rotate(-90deg)}
+.pring circle{fill:none;stroke-width:4.5}
+.pring .bg{stroke:var(--track)}
+.pring .fg{stroke:var(--good);stroke-linecap:round;transition:stroke-dasharray .5s ease}
+#tab-habits .hero .hl{min-width:0}
+#tab-habits .hero #day-title{font-size:24px!important;font-weight:700!important;margin:0!important;color:var(--ink)!important}
+#tab-habits .hero .sub{font-size:14px!important;color:var(--mute)!important;margin:2px 0 0!important}
+#tab-habits .hero .hpct{display:none!important}
+#tab-habits .hero .hbar{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden;clip:rect(0 0 0 0);margin:0!important}
+
+/* habit rows */
+#hc-hab:not(.flat) .item.hb{padding:12px 0!important;gap:12px!important;border-bottom:1px solid var(--line)!important}
+#hc-hab .hb .tile{width:42px!important;height:42px!important;border-radius:12px!important;background:color-mix(in srgb,var(--c) 15%,var(--surf))!important}
+#hc-hab .tx .t{font-size:16px!important;font-weight:600!important}
+#hc-hab .tx .m{font-size:13px!important;color:var(--mute)!important}
+#hc-hab .hb.ok .tx .m{color:var(--mute)!important;font-weight:500!important}
+#hc-hab .cnt{color:var(--accT)!important;font-size:13px!important}
+#hc-hab .hpb{height:4px!important;background:var(--track)!important}
+#hc-hab .plus,#hc-hab .lck{width:44px!important;height:44px!important;border:1.6px solid var(--plus)!important;color:var(--ink)!important;background:transparent!important}
+#hc-hab .hb.ok .plus,#hc-hab .lck.on{background:var(--c)!important;border-color:var(--c)!important;color:#fff!important}
+.hadd{color:var(--mute)!important;font-size:15px!important;min-height:56px!important}
+.hadd-i{width:42px!important;height:42px!important;border-radius:12px!important;border-color:var(--plus)!important}
+
+/* mood check-in on Today */
+#hc-mood .hq,#hc-mood .hsub,#hc-mood .mplot{display:none!important}
+#hc-mood .hmo{gap:8px!important;margin-top:6px}
+#hc-mood .hmo button{min-height:72px;border-radius:16px!important;border:1.5px solid transparent!important;font-size:12px!important;color:var(--mute)!important;padding:8px 0!important}
+#hc-mood .hmo button[aria-pressed=true]{background:var(--soft)!important;border-color:var(--ink)!important;color:var(--ink)!important}
+#hc-week{display:none!important}
+
+/* buttons */
+.btn{min-height:44px}
+.btn.pri,.dbtn{background:var(--accF)!important;color:var(--onacc)!important;border:0!important;box-shadow:none!important}
+.seg{background:var(--track)!important;border-radius:12px!important;padding:3px!important;display:flex;gap:3px}
+.seg button{min-height:44px;border-radius:10px!important;font-size:14px!important;font-weight:600!important;color:var(--ink)!important;background:transparent!important;flex:1;box-shadow:none!important}
+.seg button[aria-pressed=true],.seg button[aria-selected=true]{background:var(--surf)!important;box-shadow:0 1px 3px rgba(0,0,0,.12)!important}
+html[data-theme=dark] .seg button[aria-pressed=true],html[data-theme=dark] .seg button[aria-selected=true]{background:#636366!important}
+
+/* floating bottom nav, clear of the home indicator */
+nav{left:max(16px,env(safe-area-inset-left))!important;right:max(16px,env(safe-area-inset-right))!important;bottom:max(16px,calc(env(safe-area-inset-bottom) + 6px))!important;border-radius:32px!important;background:var(--navbg)!important;-webkit-backdrop-filter:saturate(1.8) blur(20px)!important;backdrop-filter:saturate(1.8) blur(20px)!important;box-shadow:0 8px 30px -10px rgba(0,0,0,.25)!important;border:0!important;padding:0 6px!important}
+nav div{grid-template-columns:repeat(4,1fr)!important;max-width:520px!important}
+nav button{height:64px!important;min-width:44px;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px!important;font-size:12px!important;font-weight:500!important;color:var(--mute)!important}
+nav button span{font-size:12px;line-height:1.1;white-space:nowrap}
+nav svg{width:24px!important;height:24px!important;padding:0!important;background:none!important;stroke-width:1.9!important;transform:none!important}
+nav button[aria-current=page]{color:var(--ink)!important;font-weight:600!important}
+nav button[aria-current=page] svg{background:none!important}
+
+/* ---------- Focus ---------- */
+.fcats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 8px;padding:2px 16px 6px;scroll-padding:16px}
+.fcats::-webkit-scrollbar{display:none}
+.fchip{flex:none;min-height:44px;padding:0 16px;border-radius:22px;background:var(--surf);color:var(--ink);font-size:15px;font-weight:500;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.fchip[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 16%,var(--surf));color:var(--accT);font-weight:600}
+.fchip[aria-disabled=true]{opacity:.45}
+.fchip.fx,.fchip.fadd{width:44px;padding:0;justify-content:center;font-size:20px;color:var(--mute)}
+.fpanel{text-align:center;padding:4px 0 8px}
+.fringw{position:relative;width:min(68vw,264px);aspect-ratio:1;margin:12px auto 18px}
+.fringw .fring{position:absolute!important;inset:0;width:100%!important;height:100%!important;margin:0!important;border-radius:50%}
+.fringw .fring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.fringw .fring circle{fill:none}
+.fringw .fring .bg{stroke:var(--track)!important;stroke-width:5!important}
+.fringw .fring .fg{stroke:var(--ink)!important;stroke-width:5!important;stroke-linecap:round}
+.fcen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.fcen .ft{font-size:56px!important;font-weight:300!important;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)!important;margin:0!important;line-height:1}
+.fcen .fcat{font-size:15px;color:var(--mute);margin:8px 0 0}
+.fdur{display:flex!important;justify-content:center;gap:8px!important;background:none!important;padding:0!important;margin:0 auto 18px;max-width:300px}
+.fdur button{flex:1;min-height:48px!important;border-radius:24px!important;background:var(--surf)!important;font-size:17px!important}
+.fdur button[aria-pressed=true]{background:var(--ink)!important;color:var(--bg)!important}
+.fctl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin:0 auto 10px;max-width:320px}
+.fplay{grid-column:2;width:80px;height:80px;border-radius:50%;background:var(--ink)!important;color:var(--bg)!important;display:grid;place-items:center}
+.fplay .pi{width:32px;height:32px;fill:currentColor}
+.fstop{grid-column:1;justify-self:end;min-height:48px;padding:0 18px;border-radius:24px;background:var(--surf);color:var(--bad);font-size:15px;font-weight:600}
+.fsp{grid-column:3}
+.fhint{font-size:13px!important;color:var(--mute)!important;margin:6px 12px 10px!important;min-height:18px}
+.fset .fgr{display:flex;flex-direction:column;gap:8px;margin:0}
+.fset #fo-grl{font-size:14px;color:var(--mute);text-align:left}
+#f-week,.ibars{display:flex!important;align-items:stretch;gap:8px;height:132px;margin-top:6px}
+#f-week>div,.ibars>div{flex:1;min-width:0;display:flex!important;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--mute)}
+#f-week em{font-style:normal;font-size:12px;min-height:15px;color:var(--mute)}
+#f-week i,.ibars i{flex:1;width:100%;max-width:34px;display:flex;align-items:flex-end;background:var(--track);border-radius:8px;overflow:hidden}
+#f-week i b,.ibars i b{display:block;width:100%;background:color-mix(in srgb,var(--acc) 35%,var(--surf));border-radius:8px}
+#f-week .on i b,.ibars .on i b{background:var(--acc)}
+#f-week small,.ibars small{font-size:12px;line-height:1.2;min-height:15px}
+#f-week .on small,.ibars .on small{color:var(--ink);font-weight:600}
+.ibars.dense{gap:3px}.ibars.dense i,.ibars.dense i b{border-radius:4px}
+.ibars .fu i b{height:0!important}
+
+/* ---------- Insights ---------- */
+.iseg{margin:0 0 14px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px}
+.kpi{padding:14px 16px}
+.kpi small{display:block;font-size:13px;color:var(--mute)}
+.kpi b{display:block;font-size:26px;font-weight:700;margin-top:2px;color:var(--ink)}
+.iline{display:block;width:100%;height:auto;margin:8px 0}
+.iline line{stroke:var(--line);stroke-dasharray:3 4}
+.iline path{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.iline circle{fill:var(--surf);stroke:var(--acc);stroke-width:2}
+#ins-mood{margin-top:8px}
+#ins-mood .sub{font-size:13px;color:var(--mute)}
+
+/* ---------- Rewards ---------- */
+.coincard{background:#1C1C1E;color:#fff;border-radius:22px;padding:18px 18px 16px;margin:0 0 14px}
+html[data-theme=dark] .coincard{background:#2C2C2E}
+.coincard small{font-size:14px;color:#C7C7CC}
+.coincard .bal{font-size:44px!important;font-weight:700!important;line-height:1.1;color:#fff!important;margin:2px 0 0}
+.lvbar{height:6px;border-radius:3px;background:#48484A;overflow:hidden;margin:12px 0 10px}
+.lvbar i{display:block;height:100%;width:0;background:#FFD60A;border-radius:3px;transition:width .4s ease}
+.coincard p{margin:0;font-size:13px;color:#D1D1D6}
+.coincard .lv{color:#D1D1D6!important;background:none!important;padding:0!important;font-size:13px!important}
+.coincard b{color:#fff}
+.dcard{padding:16px!important;margin:0 0 14px!important}
+.dbtn{min-height:48px!important;width:100%;border-radius:14px!important;font-size:16px!important;font-weight:600!important}
+.tday small,.tday b,.qb small{font-size:12px!important}
+#tab-rewards .sbar{margin:4px 0 8px}
+#tab-rewards #rewards .item.rw{background:none!important;box-shadow:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:12px 0!important;gap:12px}
+#tab-rewards #rewards .item.rw:last-child{border-bottom:0!important}
+#tab-rewards #rewards .tile{width:42px;height:42px;border-radius:12px;background:var(--soft)!important}
+#tab-rewards #rewards .btn.sm{min-height:44px;padding:0 14px}
+#tab-rewards #rewards .x{min-width:44px;min-height:44px}
+#tab-rewards .cost,#tab-rewards .m{font-size:13px!important;color:var(--mute)!important}
+#tab-rewards .hc>.hcm{margin-top:10px}
+
+
+
+#fo-dur{display:flex!important;justify-content:center;gap:8px!important;background:none!important;padding:0!important;margin:0 auto 18px!important;max-width:320px;border:0!important;box-shadow:none!important}
+#fo-dur button{flex:1;min-height:48px!important;border-radius:24px!important;background:var(--surf)!important;font-size:17px!important;border:0!important}
+#fo-dur button[aria-pressed=true]{background:var(--ink)!important;color:var(--bg)!important}
+.fset .seg{width:100%}.fset .seg button{white-space:nowrap}
+.quest{background:var(--soft)!important;box-shadow:none!important;padding:12px!important}
+.quest.ok:not(.cl){background:color-mix(in srgb,var(--acc) 10%,var(--surf))!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--acc) 40%,transparent)!important}
+.qbtn{min-height:44px!important;height:44px!important;min-width:76px!important;padding:0 12px;border-radius:22px!important;font-size:14px!important;background:var(--accF)!important;color:var(--onacc)!important;box-shadow:none!important}
+.qbtn[disabled]{background:var(--surf)!important;color:var(--mute)!important}
+/* touch-target and text-size floor */
+#hc-hab .go,.rgo{min-height:44px!important}
+.rmore{min-height:44px!important;display:flex!important;align-items:center;justify-content:center}
+.ib{min-width:44px!important;min-height:44px!important}
+.fset .seg button{height:auto!important;min-height:44px!important}
+.swat{gap:4px!important;flex-wrap:wrap;justify-content:flex-end}
+.swat button{width:44px!important;height:44px!important;padding:6px!important;border-width:0!important;background:none!important}
+.swat button i{box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.swat button[aria-pressed=true] i{box-shadow:0 0 0 2px var(--surf),0 0 0 4px var(--ink)}
+.swat .lk{right:2px!important;bottom:2px!important}
+.sw{box-sizing:content-box!important;width:51px!important;height:31px!important;padding:6.5px 0!important;background-clip:content-box!important}
+.sw::after{top:8.5px!important;left:2px!important;width:27px!important;height:27px!important}
+.sw[aria-checked=true]::after{transform:translateX(20px)!important}
+.rback,.qring span,.wk em,.ltile small,.lrow small{font-size:12px!important}
+.wk i{font-size:12px!important;width:20px!important;height:20px!important}
+.rgo small,#stats small{font-size:12px!important}
+.ltile .lgo{min-height:44px!important}
 </style>
 </head>
 <body>
 <header class="top"><div class="bar">
   <div class="hi" hidden><button class="av" id="av" data-act="profile" aria-label="โปรไฟล์"></button><span class="hn"><small id="greet"></small><b id="hname"></b></span></div>
   <div class="tools">
-    <button class="fl" id="fl" data-act="profile" title="ไฟต่อเนื่อง: ทำครบ 4 กิจวัตรต่อวัน ได้ไฟ 1 ดวง"><span id="fl-ic"></span><b id="hs">0</b></button>
+    <button class="fl" id="fl" data-act="profile" aria-label="ไฟต่อเนื่อง"><span id="fl-ic"></span><b id="hs">0</b></button>
     <button class="coins" data-act="tab" data-id="rewards" aria-label="เหรียญสะสม"><svg class="ui-i coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#F5C35C"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#C98A0C" stroke-width="1.6"/></svg> <span id="coins">0</span></button>
     <button class="ib gear" data-act="settings" aria-label="ตั้งค่า"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
   </div>
@@ -1129,7 +1333,7 @@ nav{background:color-mix(in srgb,var(--surf) 95%,transparent)}
 <section id="tab-habits">
   <div class="thead"><div class="thl"><h1 id="t-title">วันนี้</h1><div class="tdrow"><label class="tdate"><span id="t-date"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg><input type="date" id="t-pick" aria-label="เลือกวันที่"></label><button class="tback" id="t-back" data-act="pick" hidden>วันนี้</button></div></div><div class="thr" id="thr"></div></div>
   <div id="fixcard"></div>
-  <div class="hero slim"><div class="hl"><h2 id="day-title"></h2><p class="sub" id="day-sub"></p></div><b class="hpct" id="hpct">0%</b><div class="hbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="hbarw" aria-label="ความคืบหน้าวันนี้"><i id="hbar"></i></div><div id="flow" hidden></div></div>
+  <div class="hero slim"><svg class="pring" viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" id="pring" cx="18" cy="18" r="15" stroke-dasharray="0 94.25"/></svg><div class="hl"><h2 id="day-title"></h2><p class="sub" id="day-sub"></p></div><b class="hpct" id="hpct">0%</b><div class="hbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="hbarw" aria-label="ความคืบหน้าวันนี้"><i id="hbar"></i></div><div id="flow" hidden></div></div>
   <div class="tabs" id="groups" hidden></div>
   <section class="hc" id="hc-hab" aria-labelledby="hc-h"><div class="hch"><h2 id="hc-h">กิจวัตร <span class="pill2" id="hc-n"></span></h2><button class="lnk" data-act="openHabits">ดูทั้งหมด</button></div><div class="list" id="habits"></div><button class="hadd" data-act="addHabit"><span class="hadd-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>เพิ่มกิจวัตร</button></section>
   <section class="hc" id="hc-mood" aria-labelledby="hm-h"></section>
@@ -1137,21 +1341,13 @@ nav{background:color-mix(in srgb,var(--surf) 95%,transparent)}
 </section>
 
 <section id="tab-stats" hidden>
-  <div class="rhead"><div><p class="ryr" id="r-yr"></p><h2 class="rtitle">Habit <em>Stats</em></h2></div></div>
-  <div id="stats" class="sec" style="margin-top:8px"></div>
-</section>
-
-<section id="tab-rewards" hidden>
-  <button class="pgback" data-act="pgBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span>กลับ</span></button>
-  <div class="row between" style="align-items:flex-start"><div><h2>รางวัล</h2><p class="sub">ทำกิจวัตรให้สำเร็จ แล้วแลกรางวัลให้ตัวเอง</p></div><button class="btn sm" data-act="newReward">เพิ่มรางวัล</button></div>
-  <div class="sec row between"><div><div class="bal"><span id="bal">0</span> <span style="font-size:15px;font-weight:500">เหรียญ</span></div><span class="lv" id="lvl"></span></div><div class="hg" id="lvg" role="img" aria-label="ความคืบหน้าเลเวล"></div></div><p class="sub" style="margin-top:8px">สิทธิ์ข้ามวัน <b id="skips">0</b> ครั้ง · ได้ 1 เหรียญเมื่อทำครบเป้า และโบนัส +2 เมื่อครบทุกกิจวัตรในวัน</p>
-  <div id="daily"></div>
-  <h3 class="rh">ร้านรางวัล</h3>
-  <div class="sbar" role="tablist"><button role="tab" data-act="rtab" data-id="active">รอแลก</button><button role="tab" data-act="rtab" data-id="claimed">แลกแล้ว</button></div>
-  <div class="list" id="rewards" style="margin-top:14px"></div>
-</section>
-<section id="tab-mood" hidden>
-  <h2>อารมณ์</h2><p class="sub" id="mood-date"></p>
+  <div class="ptitle"><p class="psub" id="ins-sub"></p><h1>ข้อมูลเชิงลึก</h1></div>
+  <div id="ins"></div>
+  <div class="rhead" hidden><p class="ryr" id="r-yr"></p><h2 class="rtitle"></h2></div>
+  <h2 class="sech" id="ins-hab">รายกิจวัตร</h2>
+  <div id="stats" class="sec"></div>
+  <div id="ins-mood">
+  <h2 class="sech" id="mood-h">สมุดอารมณ์</h2><p class="sub" id="mood-date"></p>
   <h3 class="mq" id="mood-q">วันนี้รู้สึกยังไง?</h3>
   <div class="moods" id="moods"></div>
   <label class="f" style="margin-top:14px"><span>บันทึกเพิ่มเติม</span><textarea class="in" id="mood-note" rows="3" maxlength="300" placeholder="เกิดอะไรขึ้นบ้างวันนี้ (ไม่บังคับ)" style="height:auto;padding:10px 14px;resize:none"></textarea></label>
@@ -1159,22 +1355,43 @@ nav{background:color-mix(in srgb,var(--surf) 95%,transparent)}
   <div class="sec"><span class="lbl">ข้อมูลเชิงลึก</span><div class="m7" id="m7"></div><p class="ins" id="mood-ins"></p></div>
   <div class="sec"><div id="mood-cal"></div></div>
   <div class="sec"><span class="lbl">ประวัติ</span><div class="list" id="mood-list"></div></div>
+</div>
 </section>
+
+<section id="tab-rewards" hidden>
+  <div class="ptitle"><p class="psub" id="r-sub"></p><h1>รางวัล</h1></div>
+  <div class="coincard"><small>เหรียญของคุณ</small><div class="bal"><span id="bal">0</span></div><div class="lvbar" aria-hidden="true"><i id="lvbar"></i></div><p><span class="lv" id="lvl"></span> · <span>สิทธิ์ข้ามวัน</span> <b id="skips">0</b></p><div class="hg" id="lvg" hidden></div></div>
+  <div id="daily"></div>
+  <section class="hc"><div class="hch"><h2>ให้รางวัลตัวเอง</h2><button class="lnk" data-act="newReward">เพิ่ม</button></div>
+  <div class="sbar seg" role="tablist"><button role="tab" data-act="rtab" data-id="active">รอแลก</button><button role="tab" data-act="rtab" data-id="claimed">แลกแล้ว</button></div>
+  <div class="list" id="rewards"></div>
+  <p class="hcm">ได้ 1 เหรียญเมื่อทำครบเป้า และโบนัส +2 เมื่อครบทุกกิจวัตรในวัน</p></section>
+</section>
+<section id="tab-mood" hidden></section>
 <section id="tab-focus" hidden>
-  <button class="pgback" data-act="pgBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span>กลับ</span></button>
-  <div class="row between" style="align-items:flex-start"><div><h2>โฟกัส</h2><p class="sub">เลือกโหมด ตั้งเวลา แล้วจดจ่อ · ครบ 25 นาทีขึ้นไป ได้ +1 เหรียญ</p></div><button class="btn sm" data-act="addFcat">+ โหมด</button></div>
+  <div class="ptitle"><p class="psub" id="f-sub"></p><h1>โฟกัส</h1></div>
+  <div class="fcats" id="f-grid" role="group" aria-label="โหมดโฟกัส"></div>
   <button class="frun" id="f-run" data-act="openRun" hidden></button>
-  <div class="forest" id="f-forest"></div><div class="fsum"><div><b id="f-min">0</b> <span>นาทีวันนี้</span></div><div class="fwk" id="f-week"></div></div><div id="f-ph"></div>
-  <div class="fgrid" id="f-grid"></div>
+  <div class="fpanel">
+    <div class="fringw"><div class="fring" id="fo-hold" role="button" tabindex="0" aria-label="กดค้างเพื่อเริ่มหรือพักโฟกัส"><svg viewBox="0 0 200 200"><circle class="bg" cx="100" cy="100" r="90"/><circle class="fg" id="fo-ring" cx="100" cy="100" r="90" stroke-dasharray="565.5" stroke-dashoffset="0"/><circle class="hold" cx="100" cy="100" r="98" stroke-dasharray="615.8"/></svg></div><div class="fcen" aria-hidden="true"><div class="ft" id="fo-time">25:00</div><p class="fcat" id="fo-title"></p></div></div>
+    <div class="seg fdur" id="fo-dur" role="group" aria-label="ระยะเวลา"></div>
+    <div class="fctl"><button class="fstop" id="fo-stop" data-act="stopF">หยุด</button><button class="fplay" id="fo-go" data-act="goF"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span class="vh">เริ่มโฟกัส</span></button><span class="fsp" aria-hidden="true"></span></div>
+    <p class="fhint" id="fo-msg" aria-live="polite"></p>
+    <div class="phs" id="fo-ph" role="group" aria-label="รูปจากการโฟกัส" hidden></div><input type="file" id="fo-file" accept="image/*" multiple hidden>
+  </div>
+  <section class="hc"><div class="hch"><h2>สัปดาห์นี้</h2><span class="hcm"><b id="f-min">0</b> นาทีวันนี้</span></div><div class="fwk" id="f-week"></div></section>
+  <div id="f-ph"></div>
+  <section class="hc fset"><div class="fgr" id="fo-gr"><span id="fo-grl">ถ้าออกจากแอป โฟกัสจะหยุดหลังจาก</span><div class="seg" id="fo-grace" role="group" aria-labelledby="fo-grl"></div></div></section>
+  <div class="forest" id="f-forest" hidden></div>
 </section>
 </main>
 
 <nav aria-label="เมนูหลัก"><div>
-  <button data-act="home" id="n-habits" aria-label="วันนี้"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>วันนี้</button>
-  <button data-act="tab" data-id="stats" id="n-stats" aria-label="สถิติ"><svg viewBox="0 0 24 24"><path d="M6 20V11M12 20V4M18 20v-6" stroke-width="3"/></svg>สถิติ</button>
-  <button hidden data-act="tab" data-id="rewards" id="n-rewards" aria-label="รางวัล"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9v11M3 9h18M12 9c-3 0-4.5-1-4.5-2.5S9 4 10.5 5 12 9 12 9zm0 0c3 0 4.5-1 4.5-2.5S15 4 13.5 5 12 9 12 9z"/></svg>รางวัล</button>
-  <button data-act="tab" data-id="mood" id="n-mood" aria-label="อารมณ์"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.2c1.8 2 5.2 2 7 0M9 9.8v.4M15 9.8v.4" stroke-width="2.2"/></svg>อารมณ์</button>
-  <button hidden data-act="tab" data-id="focus" id="n-focus" aria-label="โฟกัส"><svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 3h5"/></svg>โฟกัส</button>
+  <button data-act="home" id="n-habits" aria-label="วันนี้"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>วันนี้</span></button>
+  <button data-act="tab" data-id="focus" id="n-focus" aria-label="โฟกัส"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2 2M10 3h4"/></svg><span>โฟกัส</span></button>
+  <button data-act="tab" data-id="stats" id="n-stats" aria-label="ข้อมูลเชิงลึก"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg><span>ข้อมูลเชิงลึก</span></button>
+  <button data-act="tab" data-id="rewards" id="n-rewards" aria-label="รางวัล"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9S10 4 7.5 5.5 9 9 12 9zm0 0s2-5 4.5-3.5S15 9 12 9z"/></svg><span>รางวัล</span></button>
+  <button hidden data-act="tab" data-id="mood" id="n-mood" aria-label="อารมณ์"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.2c1.8 2 5.2 2 7 0M9 9.8v.4M15 9.8v.4"/></svg><span>อารมณ์</span></button>
 </div></nav>
 
 <dialog id="d-detail" class="full" aria-labelledby="dd-title">
@@ -1190,7 +1407,7 @@ nav{background:color-mix(in srgb,var(--surf) 95%,transparent)}
     <label class="f" hidden><span>หมวดหมู่</span><select class="in" id="f-group"></select></label>
     <div class="g2"><div class="f"><span>ต้องทำกี่ครั้งต่อวัน</span><div class="step"><button type="button" data-act="tgt" data-id="-1" aria-label="ลดจำนวน"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><input class="in" id="f-target" type="number" min="1" max="999" inputmode="numeric" aria-label="จำนวนครั้งต่อวัน"><button type="button" data-act="tgt" data-id="1" aria-label="เพิ่มจำนวน"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></div>
     <label class="f"><span>หน่วยนับ</span><input class="in" id="f-unit" maxlength="12"></label></div>
-    <div class="f"><span>ช่วงเวลา</span><div class="seg wide" id="f-tod" role="radiogroup" aria-label="ช่วงเวลา"><button type="button" data-act="fTod" data-id="morning"><svg class="ui-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18h16M7 18a5 5 0 0 1 10 0M12 4v4M5.6 9.6l1.4 1.4M18.4 9.6 17 11"/></svg> Morning</button><button type="button" data-act="fTod" data-id="day"><svg class="ui-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg> Daytime</button><button type="button" data-act="fTod" data-id="night"><svg class="ui-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg> Night</button></div></div>
+    <div class="f"><span>ช่วงเวลา</span><div class="seg wide" id="f-tod" role="radiogroup" aria-label="ช่วงเวลา"><button type="button" data-act="fTod" data-id="morning"><svg class="ui-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18h16M7 18a5 5 0 0 1 10 0M12 4v4M5.6 9.6l1.4 1.4M18.4 9.6 17 11"/></svg> เช้า</button><button type="button" data-act="fTod" data-id="day"><svg class="ui-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg> กลางวัน</button><button type="button" data-act="fTod" data-id="night"><svg class="ui-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg> กลางคืน</button></div></div>
     <label class="f"><span>แจ้งเตือนเวลา</span><input class="in" id="f-remind" type="time" aria-label="เวลาแจ้งเตือน"></label>
     <div class="f"><span>ไอคอน</span><div class="icons" id="f-icons"></div></div>
     <button class="btn bad sm" id="f-del" data-act="delHabit" hidden>ลบกิจวัตรนี้</button>
@@ -1270,10 +1487,12 @@ nav{background:color-mix(in srgb,var(--surf) 95%,transparent)}
     <h4 style="margin-top:4px">บัญชี</h4>
     <div class="grp"><button class="set" data-act="profile"><span class="row sl"><span class="si" style="background:#A98BEA"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.6"/><path d="M5 19.5c1.4-3.2 4-4.6 7-4.6s5.6 1.4 7 4.6"/></svg></span>โปรไฟล์</span><span class="chev">›</span></button><button class="set" data-act="openGoogle" id="s-grow"><span class="row sl"><span class="si" style="background:#fff;box-shadow:inset 0 0 0 1px #E3E3E8"><svg viewBox="0 0 48 48" style="stroke:none"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2.1 5.1-4.4 6.7v5.5h7.1c4.2-3.8 6.5-9.5 6.5-16.2z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.8-.7-4.3s.3-3 .7-4.3V14H4.5C3 17 2 20.4 2 24s1 7 2.5 10l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.1 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg></span><span><span class="gtl">สำรองด้วย Google</span><small class="m" id="s-gsub" style="display:block;font-size:11.5px"></small></span></span><span class="chev">›</span></button></div>
     <h4>พัฒนาตัวเอง</h4>
-    <div class="grp"><button class="set" data-act="openHabits"><span class="row sl"><span class="si" style="background:#36B58A"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg></span>กิจวัตรของฉัน</span><span class="m" style="flex:none"><span id="s-hcount">0</span> <span class="chev">›</span></span></button><button class="set" data-act="tool" data-id="goals"><span class="row sl"><span class="si" style="background:#E5544B"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/></svg></span>เป้าหมาย</span><span class="m" style="flex:none"><span id="s-gcount">0</span> <span class="chev">›</span></span></button><button class="set" data-act="tool" data-id="journal"><span class="row sl"><span class="si" style="background:#E89A2E"><svg viewBox="0 0 24 24"><path d="M6 4h11a1 1 0 0 1 1 1v15H7a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1zM5 18a2 2 0 0 1 2-2h11M9 8h6M9 11h4"/></svg></span>Journal &amp; notes</span><span class="m" style="flex:none"><span id="s-ncount">0</span> <span class="chev">›</span></span></button><button class="set" data-act="goTab" data-id="focus"><span class="row sl"><span class="si" style="background:#5B9BF0"><svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 3h5"/></svg></span>โหมดโฟกัส</span><span class="chev">›</span></button><button class="set" data-act="goTab" data-id="rewards"><span class="row sl"><span class="si" style="background:#F2A33A"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9v11M3 9h18M12 9c-3 0-4.5-1-4.5-2.5S9 4 10.5 5 12 9 12 9zm0 0c3 0 4.5-1 4.5-2.5S15 4 13.5 5 12 9 12 9z"/></svg></span>รางวัลและภารกิจ</span><span class="chev">›</span></button></div>
+    <div class="grp"><button class="set" data-act="openHabits"><span class="row sl"><span class="si" style="background:#36B58A"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg></span>กิจวัตรของฉัน</span><span class="m" style="flex:none"><span id="s-hcount">0</span> <span class="chev">›</span></span></button><button class="set" data-act="tool" data-id="goals"><span class="row sl"><span class="si" style="background:#E5544B"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/></svg></span>เป้าหมาย</span><span class="m" style="flex:none"><span id="s-gcount">0</span> <span class="chev">›</span></span></button><button class="set" data-act="tool" data-id="journal"><span class="row sl"><span class="si" style="background:#E89A2E"><svg viewBox="0 0 24 24"><path d="M6 4h11a1 1 0 0 1 1 1v15H7a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1zM5 18a2 2 0 0 1 2-2h11M9 8h6M9 11h4"/></svg></span>บันทึกและโน้ต</span><span class="m" style="flex:none"><span id="s-ncount">0</span> <span class="chev">›</span></span></button><button class="set" data-act="goTab" data-id="focus"><span class="row sl"><span class="si" style="background:#5B9BF0"><svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 3h5"/></svg></span>โหมดโฟกัส</span><span class="chev">›</span></button><button class="set" data-act="goTab" data-id="rewards"><span class="row sl"><span class="si" style="background:#F2A33A"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9v11M3 9h18M12 9c-3 0-4.5-1-4.5-2.5S9 4 10.5 5 12 9 12 9zm0 0c3 0 4.5-1 4.5-2.5S15 4 13.5 5 12 9 12 9z"/></svg></span>รางวัลและภารกิจ</span><span class="chev">›</span></button></div>
     <h4>การตั้งค่า</h4>
     <div class="grp"><button class="set" data-act="openRemind"><span class="row sl"><span class="si" style="background:#F2A33A"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 10v3l2 2M5 4 3 6M19 4l2 2"/></svg></span>การแจ้งเตือน</span><span class="m" style="flex:none"><span id="s-rcount">0</span> <span class="chev">›</span></span></button>
       
+      <div class="set lay"><span class="row sl"><span class="si" style="background:#1C1C1E"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18z" fill="currentColor"/><circle cx="12" cy="12" r="9"/></svg></span>ลักษณะ</span><div class="seg" id="s-theme"><button data-act="theme" data-id="light">สว่าง</button><button data-act="theme" data-id="dark">มืด</button><button data-act="theme" data-id="system">ตามระบบ</button></div></div>
+      <div class="set lay"><span class="row sl"><span class="si" style="background:#0A84FF"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.6 5.6 3.6 9s-1.1 6.4-3.6 9c-2.5-2.6-3.6-5.6-3.6-9S9.5 5.6 12 3z"/></svg></span>ภาษา</span><div class="seg" id="s-lang"><button data-act="lang" data-id="th" lang="th">ไทย</button><button data-act="lang" data-id="en" lang="en">English</button></div></div>
       <div class="set lay"><span class="row sl"><span class="si" style="background:#36B58A"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="5" rx="2"/><rect x="4" y="14" width="16" height="5" rx="2"/></svg></span>รูปแบบหน้าแรก</span><div class="seg" id="s-hlay"><button data-act="hlay" data-id="card">การ์ด</button><button data-act="hlay" data-id="tile">ช่อง</button><button data-act="hlay" data-id="row">แถบสี</button></div></div>
       <div class="set lay"><span class="row sl"><span class="si" style="background:#7B3FD6"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span>รูปแบบหน้าสถิติ</span><div class="seg" id="s-rview"><button data-act="rview" data-id="grid">ตาราง</button><button data-act="rview" data-id="list">ยาว</button></div></div>
       <div class="set"><span class="row sl"><span class="si" style="background:#E0609A"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="9.5" r="1.3"/><circle cx="14.5" cy="8.5" r="1.3"/><circle cx="16" cy="13" r="1.3"/></svg></span>สีธีม</span><div class="swat" id="s-accent" role="group" aria-label="สีธีม"></div></div>
@@ -1303,12 +1522,12 @@ nav{background:color-mix(in srgb,var(--surf) 95%,transparent)}
       <button class="set" data-act="openReset"><span class="row sl"><span class="si" style="background:var(--bad)"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></span><span class="st2">เริ่มใหม่หรือรีเซ็ต<small>เลือกโหมดกิจวัตรใหม่ หรือลบข้อมูล</small></span></span><span class="chev">›</span></button>
     </div>
     <input type="file" id="s-file" accept=".json,application/json" hidden>
-    <p class="ver" id="s-ver">HabitFlow v5.1</p>
+    <p class="ver" id="s-ver">HabitFlow v6.0</p>
   </div>
 </dialog>
 
 <dialog id="d-vip" class="full" aria-labelledby="vip-title">
-  <div class="dh"><button class="ib" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><h3 id="vip-title">HabitFlow VIP</h3><span style="width:36px;flex:none"></span></div>
+  <div class="dh"><button class="ib" data-act="close" aria-label="ปิด"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><h3 id="vip-title">HabitFlow VIP</h3><span style="width:36px;flex:none"></span></div>
   <div class="db" id="vip-body"></div>
 </dialog>
 
@@ -1324,12 +1543,7 @@ nav{background:color-mix(in srgb,var(--surf) 95%,transparent)}
   <div class="df"><button class="btn pri" data-act="saveNote">เสร็จสิ้น</button><button class="btn" id="nt-add" data-act="pickPh" aria-label="แนบรูป" style="flex:none;width:46px;padding:0;display:grid;place-items:center"><svg class="pi" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4 4 3 3-2 4 3"/></svg></button><input type="file" id="nt-file" accept="image/*" multiple hidden></div>
 </dialog>
 
-<dialog id="d-focus" class="full" aria-labelledby="fo-title">
-  <div class="dh"><h3 id="fo-title"></h3><button class="ib" data-act="close" aria-label="ปิด"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-  <div class="db fo"><div class="fring" id="fo-hold" role="button" tabindex="0" aria-label="กดค้างเพื่อเริ่มหรือพักโฟกัส"><svg viewBox="0 0 200 200"><circle class="bg" cx="100" cy="100" r="90"/><circle class="fg" id="fo-ring" cx="100" cy="100" r="90" stroke-dasharray="565.5" stroke-dashoffset="0"/><circle class="hold" cx="100" cy="100" r="98" stroke-dasharray="615.8"/></svg></div><div class="ft" id="fo-time">25:00</div>
-  <div class="seg" id="fo-dur" role="group" aria-label="ระยะเวลา"></div><div class="fgr" id="fo-gr"><span id="fo-grl">ถ้าออกจากแอป โฟกัสจะหยุดหลังจาก</span><div class="seg" id="fo-grace" role="group" aria-labelledby="fo-grl"></div></div><p class="fhint" id="fo-msg"></p><div class="phs" id="fo-ph" role="group" aria-label="รูปจากการโฟกัส" hidden></div><input type="file" id="fo-file" accept="image/*" multiple hidden></div>
-  <div class="df"><button class="btn" id="fo-stop" data-act="stopF">หยุด</button><button class="btn pri" id="fo-go" data-act="goF">เริ่มโฟกัส</button></div>
-</dialog>
+<dialog id="d-focus" aria-label="โฟกัส"></dialog>
 <dialog id="d-fcat" aria-labelledby="fc-title">
   <div class="dh"><h3 id="fc-title">โหมดโฟกัสใหม่</h3><button class="ib" data-act="close" aria-label="ปิด"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="db"><div class="g2" style="grid-template-columns:1fr 90px"><label class="f"><span>ชื่อโหมด</span><input class="in" id="fc-name" maxlength="20" placeholder="เช่น ฝึกกีตาร์" autocomplete="off"></label>
@@ -1437,7 +1651,7 @@ function normalize(p){
   s.selectedGroup='All';
   if(!s.profile||typeof s.profile!=='object')s.profile={name:'',avatar:''};
   s.profile.name=String(s.profile.name||'').slice(0,24);if(typeof s.profile.avatar!=='string'||!s.profile.avatar.startsWith('data:image/'))s.profile.avatar='';
-  if(typeof s.hapticEnabled!=='boolean')s.hapticEnabled=true;if(s.lang!=='en'&&s.lang!=='th')s.lang=/^th/i.test(navigator.language||'')?'th':'en';/* English-only app */if(typeof s.flameFrom!=='string')s.flameFrom='';if(!s.flameFix||typeof s.flameFix!=='object')s.flameFix={};if(!s.fixRun||typeof s.fixRun!=='object')s.fixRun={start:'',used:0};if(!s.pro||typeof s.pro!=='object')s.pro=null;if(!s.daily||typeof s.daily!=='object')s.daily={streak:0,last:'',q:{},chest:{}};if(!s.tomb||typeof s.tomb!=='object')s.tomb={};if(s.google&&typeof s.google!=='object')s.google=null;if(!s.a11y||typeof s.a11y!=='object')s.a11y={size:1,contrast:false,motion:false,labels:false};if(!Array.isArray(s.notesList))s.notesList=[];if(!Array.isArray(s.goals))s.goals=[];if(!s.journal||typeof s.journal!=='object')s.journal={};
+  if(typeof s.hapticEnabled!=='boolean')s.hapticEnabled=true;if(!s.v7){s.v7=1;s.theme='light';if(!s.accent||s.accent==='green')s.accent='blue'}if(s.lang!=='en'&&s.lang!=='th')s.lang=/^th/i.test(navigator.language||'')?'th':'en';/* English-only app */if(typeof s.flameFrom!=='string')s.flameFrom='';if(!s.flameFix||typeof s.flameFix!=='object')s.flameFix={};if(!s.fixRun||typeof s.fixRun!=='object')s.fixRun={start:'',used:0};if(!s.pro||typeof s.pro!=='object')s.pro=null;if(!s.daily||typeof s.daily!=='object')s.daily={streak:0,last:'',q:{},chest:{}};if(!s.tomb||typeof s.tomb!=='object')s.tomb={};if(s.google&&typeof s.google!=='object')s.google=null;if(!s.a11y||typeof s.a11y!=='object')s.a11y={size:1,contrast:false,motion:false,labels:false};if(!Array.isArray(s.notesList))s.notesList=[];if(!Array.isArray(s.goals))s.goals=[];if(!s.journal||typeof s.journal!=='object')s.journal={};
   s.version=VER;return s;
 }
 let state;
@@ -1466,7 +1680,7 @@ const tn=x=>{x=String(x??'');return state&&state.lang==='en'?(N_EN[x]||x):(N_TH[
 const PRE_EN={'ของรางวัลเล็ก ๆ':'Small treats','รางวัลดี ๆ':'Nice rewards','รางวัลใหญ่':'Big rewards','รางวัลในฝัน':'Dream rewards'};
 const MOOD_N={happy:['มีความสุข','Happy'],calm:['สงบ','Calm'],excited:['ตื่นเต้น','Excited'],tired:['เหนื่อย','Tired'],sad:['เศร้า','Sad'],anxious:['กังวล','Anxious']};
 const FCAT_N={work:'Work',study:'Study',read:'Reading',focus:'Focus',exercise:'Exercise',walk:'Walk',cook:'Cooking',rest:'Rest',sleep:'Sleep',game:'Gaming',fun:'Entertainment',skin:'Skincare',baby:'Childcare',family:'Family'};
-const STATIC={"โปรไฟล์": "Profile", "ทำต่อเนื่อง": "Streak", "ไฟต่อเนื่อง: ทำครบ 4 กิจวัตรต่อวัน ได้ไฟ 1 ดวง": "Flame streak: complete 4 habits a day to earn 1 flame", "เหรียญสะสม": "Coins", "ตั้งค่า": "Settings", "ความคืบหน้าวันนี้": "Today's progress", "สถิติ": "Stats", "ความคืบหน้าเลเวล": "Level progress", "แตะกิจวัตรเพื่อดูรายละเอียด": "Tap a habit for details", "มุมมอง": "View", "ภาพรวม": "Overview", "สัปดาห์": "Week", "เดือน": "Month", "รางวัล": "Rewards", "ทำกิจวัตรให้สำเร็จ แล้วแลกรางวัลให้ตัวเอง": "Complete habits, then treat yourself", "เพิ่มรางวัล": "Add reward", "เหรียญ": "coins", "สิทธิ์ข้ามวัน": "Skip passes", "ครั้ง · ได้ 1 เหรียญเมื่อทำครบเป้า และโบนัส +2 เมื่อครบทุกกิจวัตรในวัน": "· Earn 1 coin per goal met, +2 bonus when every habit is done", "รอแลก": "Available", "แลกแล้ว": "Claimed", "อารมณ์": "Mood", "วันนี้รู้สึกยังไง?": "How do you feel today?", "บันทึกเพิ่มเติม": "Notes", "เกิดอะไรขึ้นบ้างวันนี้ (ไม่บังคับ)": "What happened today? (optional)", "บันทึกอารมณ์": "Save mood", "ข้อมูลเชิงลึก": "Insights", "ประวัติ": "History", "โฟกัส": "Focus", "เลือกโหมด ตั้งเวลา แล้วจดจ่อ · ครบ 25 นาทีขึ้นไป ได้ +1 เหรียญ": "Pick a mode, set a timer, focus · 25+ min earns +1 coin", "+ โหมด": "+ Mode", "นาทีวันนี้": "min today", "เมนูหลัก": "Main menu", "วันนี้": "Today", "กลับ": "Back", "แก้ไข": "Edit", "ปิด": "Close", "สร้างกิจวัตรเอง": "Create your own", "รีเซ็ตข้อมูล": "Reset Data", "ชื่อกิจกรรม": "Habit name", "เช่น ดื่มน้ำ, ยกเวท, อ่านหนังสือ": "e.g. Drink water, Lift weights, Read", "หมวดหมู่": "Category", "ต้องทำกี่ครั้งต่อวัน": "Times per day", "ลดจำนวน": "Decrease", "เพิ่มจำนวน": "Increase", "จำนวนครั้งต่อวัน": "Times per day", "หน่วยนับ": "Unit", "ไอคอน": "Icon", "ลบกิจวัตรนี้": "Delete this habit", "ยกเลิก": "Cancel", "บันทึก": "Save", "สร้างรางวัลเอง": "Create your own", "รางวัลใหม่": "New reward", "ชื่อรางวัล": "Reward name", "เช่น ดูหนัง 1 เรื่อง": "e.g. Watch a movie", "เหรียญที่ใช้": "Cost (coins)", "อีโมจิ": "Emoji", "เปลี่ยนรูปโปรไฟล์": "Change photo", "แตะเพื่อตั้งชื่อ": "Tap to set your name", "ชื่อของคุณ": "Your name", "ลบรูปโปรไฟล์": "Remove photo", "วันต่อเนื่อง": "Day streak", "ไฟต่อเนื่อง": "Flame streak", "เลเวล": "Level", "กิจวัตรของฉัน": "My habits", "รูปแบบหน้าแรก": "Home layout", "รูปแบบหน้าสถิติ": "Stats layout", "การ์ด": "Cards", "ช่อง": "Tiles", "แถบสี": "Rows", "ตาราง": "Grid", "ยาว": "Long", "แบบการ์ด": "Cards", "แบบช่อง": "Tiles", "แบบแถบสี": "Colour rows", "มุมมองตาราง": "Grid view", "มุมมองยาว": "Long view", "เริ่มต้นใหม่ / เลือกโหมดกิจวัตร": "Start over / choose habit mode", "บัญชี": "Account", "พัฒนาตัวเอง": "Self-growth", "รางวัลและความคืบหน้า": "Rewards & progress", "ต้องทำ": "To do", "เสร็จแล้ว": "Completed", "กำลังทำ": "In progress", "ช่วงเวลา": "Time of day", "🌅 เช้า": "🌅 Morning", "☀️ ระหว่างวัน": "☀️ Daytime", "🌙 กลางคืน": "🌙 Night", "เลือกวันที่": "Choose a date", "รางวัลและภารกิจ": "Rewards & quests", "โหมดโฟกัส": "Focus mode", "ร้านรางวัล": "Reward shop", "สำรองด้วย Google": "Back up with Google", "การเข้าถึง": "Accessibility", "ขนาดตัวอักษร": "Text size", "เล็ก": "Small", "ปกติ": "Normal", "ใหญ่": "Large", "ใหญ่มาก": "Extra large", "คอนทราสต์สูง": "High contrast", "ลดการเคลื่อนไหว": "Reduce motion", "แสดงข้อความบนปุ่ม": "Show button labels", "แจ้งเตือนเวลา": "Reminder time", "เวลาแจ้งเตือน": "Reminder time", "การแจ้งเตือน": "Reminders", "ส่งข้อมูลไปเครื่องอื่น": "Send to another device", "รวมข้อมูลจากเครื่องอื่น": "Merge from another device", "ภาพรวมทั้งหมด": "Overview", "เป้าหมาย": "Goals", "บันทึกประจำวัน": "Journal", "โน้ต": "Notes", "ลากที่ ≡ เพื่อจัดลำดับ · แตะเพื่อแก้ไข": "Drag ≡ to reorder · tap to edit", "เพิ่มกิจวัตร": "Add habit", "การตั้งค่า": "Preferences", "ภาษา": "Language", "เริ่มสัปดาห์": "Week starts", "อา.": "Sun", "จ.": "Mon", "ธีม": "Theme", "ตามระบบ": "System", "มืด": "Dark", "สว่าง": "Light", "เสียงแจ้งเตือน": "Sounds", "การสั่น": "Haptics", "ข้อมูล": "Data", "สำรองข้อมูล": "Back up data", "นำเข้าข้อมูล": "Import data", "รีเซ็ตข้อมูลทั้งหมด": "Reset all data", "ยืนยัน": "Confirm", "วันนี้เป็นยังไงบ้าง? เช่น ท่าที่เล่น น้ำหนัก ระยะทาง ความรู้สึก": "How did it go? e.g. exercises, weight, distance, how you felt", "เสร็จสิ้น": "Done", "แนบรูป": "Attach photo", "กดค้างเพื่อเริ่มหรือพักโฟกัส": "Long-press to start or pause", "ระยะเวลา": "Duration", "หยุด": "Stop", "เริ่มโฟกัส": "Start focus", "โหมดโฟกัสใหม่": "New focus mode", "ชื่อโหมด": "Mode name", "เช่น ฝึกกีตาร์": "e.g. Guitar practice", "สีธีม": "Theme colour", "ขนาดตัวอักษร คอนทราสต์ และการเคลื่อนไหว": "Text size, contrast & motion", "บันทึกเป็นไฟล์ หรือส่งไปเครื่องอื่น": "Save a file or send it to another device", "กู้คืนจากไฟล์": "Restore from file", "รวมกับข้อมูลเดิม หรือแทนที่ทั้งหมด": "Merge with your data or replace it", "เริ่มใหม่หรือรีเซ็ต": "Start over or reset", "เลือกโหมดกิจวัตรใหม่ หรือลบข้อมูล": "Pick a new habit mode or erase data", "ถ้าออกจากแอป โฟกัสจะหยุดหลังจาก": "If I leave the app, focus stops after", "รูปจากการโฟกัส": "Focus photos", "กิจวัตร": "Habits", "ดูทั้งหมด": "See all"};
+const STATIC={"โปรไฟล์": "Profile", "ทำต่อเนื่อง": "Streak", "ไฟต่อเนื่อง: ทำครบ 4 กิจวัตรต่อวัน ได้ไฟ 1 ดวง": "Flame streak: complete 4 habits a day to earn 1 flame", "เหรียญสะสม": "Coins", "ตั้งค่า": "Settings", "ความคืบหน้าวันนี้": "Today's progress", "สถิติ": "Stats", "ความคืบหน้าเลเวล": "Level progress", "แตะกิจวัตรเพื่อดูรายละเอียด": "Tap a habit for details", "มุมมอง": "View", "ภาพรวม": "Overview", "สัปดาห์": "Week", "เดือน": "Month", "รางวัล": "Rewards", "ทำกิจวัตรให้สำเร็จ แล้วแลกรางวัลให้ตัวเอง": "Complete habits, then treat yourself", "เพิ่มรางวัล": "Add reward", "เหรียญ": "coins", "สิทธิ์ข้ามวัน": "Skip passes", "ครั้ง · ได้ 1 เหรียญเมื่อทำครบเป้า และโบนัส +2 เมื่อครบทุกกิจวัตรในวัน": "· Earn 1 coin per goal met, +2 bonus when every habit is done", "รอแลก": "Available", "แลกแล้ว": "Claimed", "อารมณ์": "Mood", "วันนี้รู้สึกยังไง?": "How do you feel today?", "บันทึกเพิ่มเติม": "Notes", "เกิดอะไรขึ้นบ้างวันนี้ (ไม่บังคับ)": "What happened today? (optional)", "บันทึกอารมณ์": "Save mood", "ข้อมูลเชิงลึก": "Insights", "ประวัติ": "History", "โฟกัส": "Focus", "เลือกโหมด ตั้งเวลา แล้วจดจ่อ · ครบ 25 นาทีขึ้นไป ได้ +1 เหรียญ": "Pick a mode, set a timer, focus · 25+ min earns +1 coin", "+ โหมด": "+ Mode", "นาทีวันนี้": "min today", "เมนูหลัก": "Main menu", "วันนี้": "Today", "กลับ": "Back", "แก้ไข": "Edit", "ปิด": "Close", "สร้างกิจวัตรเอง": "Create your own", "รีเซ็ตข้อมูล": "Reset Data", "ชื่อกิจกรรม": "Habit name", "เช่น ดื่มน้ำ, ยกเวท, อ่านหนังสือ": "e.g. Drink water, Lift weights, Read", "หมวดหมู่": "Category", "ต้องทำกี่ครั้งต่อวัน": "Times per day", "ลดจำนวน": "Decrease", "เพิ่มจำนวน": "Increase", "จำนวนครั้งต่อวัน": "Times per day", "หน่วยนับ": "Unit", "ไอคอน": "Icon", "ลบกิจวัตรนี้": "Delete this habit", "ยกเลิก": "Cancel", "บันทึก": "Save", "สร้างรางวัลเอง": "Create your own", "รางวัลใหม่": "New reward", "ชื่อรางวัล": "Reward name", "เช่น ดูหนัง 1 เรื่อง": "e.g. Watch a movie", "เหรียญที่ใช้": "Cost (coins)", "อีโมจิ": "Emoji", "เปลี่ยนรูปโปรไฟล์": "Change photo", "แตะเพื่อตั้งชื่อ": "Tap to set your name", "ชื่อของคุณ": "Your name", "ลบรูปโปรไฟล์": "Remove photo", "วันต่อเนื่อง": "Day streak", "ไฟต่อเนื่อง": "Flame streak", "เลเวล": "Level", "กิจวัตรของฉัน": "My habits", "รูปแบบหน้าแรก": "Home layout", "รูปแบบหน้าสถิติ": "Stats layout", "การ์ด": "Cards", "ช่อง": "Tiles", "แถบสี": "Rows", "ตาราง": "Grid", "ยาว": "Long", "แบบการ์ด": "Cards", "แบบช่อง": "Tiles", "แบบแถบสี": "Colour rows", "มุมมองตาราง": "Grid view", "มุมมองยาว": "Long view", "เริ่มต้นใหม่ / เลือกโหมดกิจวัตร": "Start over / choose habit mode", "บัญชี": "Account", "พัฒนาตัวเอง": "Self-growth", "รางวัลและความคืบหน้า": "Rewards & progress", "ต้องทำ": "To do", "เสร็จแล้ว": "Completed", "กำลังทำ": "In progress", "ช่วงเวลา": "Time of day", "🌅 เช้า": "🌅 Morning", "☀️ ระหว่างวัน": "☀️ Daytime", "🌙 กลางคืน": "🌙 Night", "เลือกวันที่": "Choose a date", "รางวัลและภารกิจ": "Rewards & quests", "โหมดโฟกัส": "Focus modes", "ร้านรางวัล": "Reward shop", "สำรองด้วย Google": "Back up with Google", "การเข้าถึง": "Accessibility", "ขนาดตัวอักษร": "Text size", "เล็ก": "Small", "ปกติ": "Normal", "ใหญ่": "Large", "ใหญ่มาก": "Extra large", "คอนทราสต์สูง": "High contrast", "ลดการเคลื่อนไหว": "Reduce motion", "แสดงข้อความบนปุ่ม": "Show button labels", "แจ้งเตือนเวลา": "Reminder time", "เวลาแจ้งเตือน": "Reminder time", "การแจ้งเตือน": "Reminders", "ส่งข้อมูลไปเครื่องอื่น": "Send to another device", "รวมข้อมูลจากเครื่องอื่น": "Merge from another device", "ภาพรวมทั้งหมด": "Overview", "เป้าหมาย": "Goals", "บันทึกประจำวัน": "Journal", "โน้ต": "Notes", "ลากที่ ≡ เพื่อจัดลำดับ · แตะเพื่อแก้ไข": "Drag ≡ to reorder · tap to edit", "เพิ่มกิจวัตร": "Add habit", "การตั้งค่า": "Preferences", "ภาษา": "Language", "เริ่มสัปดาห์": "Week starts", "อา.": "Sun", "จ.": "Mon", "ธีม": "Theme", "ตามระบบ": "System", "มืด": "Dark", "สว่าง": "Light", "เสียงแจ้งเตือน": "Sounds", "การสั่น": "Haptics", "ข้อมูล": "Data", "สำรองข้อมูล": "Back up data", "นำเข้าข้อมูล": "Import data", "รีเซ็ตข้อมูลทั้งหมด": "Reset all data", "ยืนยัน": "Confirm", "วันนี้เป็นยังไงบ้าง? เช่น ท่าที่เล่น น้ำหนัก ระยะทาง ความรู้สึก": "How did it go? e.g. exercises, weight, distance, how you felt", "เสร็จสิ้น": "Done", "แนบรูป": "Attach photo", "กดค้างเพื่อเริ่มหรือพักโฟกัส": "Long-press to start or pause", "ระยะเวลา": "Duration", "หยุด": "Stop", "เริ่มโฟกัส": "Start focus", "โหมดโฟกัสใหม่": "New focus mode", "ชื่อโหมด": "Mode name", "เช่น ฝึกกีตาร์": "e.g. Guitar practice", "สีธีม": "Theme colour", "ขนาดตัวอักษร คอนทราสต์ และการเคลื่อนไหว": "Text size, contrast & motion", "บันทึกเป็นไฟล์ หรือส่งไปเครื่องอื่น": "Save a file or send it to another device", "กู้คืนจากไฟล์": "Restore from file", "รวมกับข้อมูลเดิม หรือแทนที่ทั้งหมด": "Merge with your data or replace it", "เริ่มใหม่หรือรีเซ็ต": "Start over or reset", "เลือกโหมดกิจวัตรใหม่ หรือลบข้อมูล": "Pick a new habit mode or erase data", "ถ้าออกจากแอป โฟกัสจะหยุดหลังจาก": "If I leave the app, focus stops after", "รูปจากการโฟกัส": "Focus photos", "กิจวัตร": "Habits", "ดูทั้งหมด": "See all", "สัปดาห์นี้": "This week", "รายกิจวัตร": "By habit", "เหรียญของคุณ": "Your coins", "ให้รางวัลตัวเอง": "Treat yourself", "เพิ่ม": "Add", "ได้ 1 เหรียญเมื่อทำครบเป้า และโบนัส +2 เมื่อครบทุกกิจวัตรในวัน": "Earn 1 coin for each habit goal, +2 bonus when you finish every habit in a day", "ลักษณะ": "Appearance", "สมุดอารมณ์": "Mood journal", "เช้า": "Morning", "กลางวัน": "Daytime", "กลางคืน": "Night", "บันทึกและโน้ต": "Journal & notes"};
 const I18N=[];
 function collectStatic(){
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
@@ -1500,7 +1714,7 @@ function streaks(pred){
 let saveT=0;const idle=window.requestIdleCallback?f=>requestIdleCallback(f,{timeout:400}):f=>setTimeout(f,60);
 function flushSave(){if(!saveT)return;saveT=0;if(store.set(KEY,JSON.stringify(state))===false)toast(tr('พื้นที่เก็บข้อมูลเต็ม ลองลบรูปเก่าออก','Storage full — try removing old photos'),true)}
 addEventListener('pagehide',flushSave);document.addEventListener('visibilitychange',()=>{if(document.hidden)flushSave()});
-function save(){queueGSync();if(!saveT){saveT=1;idle(flushSave)}const ce=$('coins');if(ce.textContent!==String(state.coins)){ce.textContent=state.coins;const b=ce.parentElement;/* restart bump without a forced reflow */b.classList.remove('bump');requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('bump')))}const sc=String(state.coins);if($('bal').textContent!==sc)$('bal').textContent=sc;if($('skips').textContent!==String(state.skips))$('skips').textContent=state.skips;const L=Math.floor(state.totalEarned/10)+1,lt=tr(`เลเวล ${L} · สะสมรวม ${state.totalEarned} เหรียญ`,`Level ${L} · ${state.totalEarned} coins earned`),gk=state.totalEarned+'|'+state.lang;if($('lvl').textContent!==lt)$('lvl').textContent=lt;const g=$('lvg');if(g.dataset.k!==gk){g.dataset.k=gk;g.innerHTML=gauge((state.totalEarned%10)/10,112,12,'var(--coin)')+`<b>Lv ${L}</b>`}}
+function save(){queueGSync();if(!saveT){saveT=1;idle(flushSave)}const ce=$('coins');if(ce.textContent!==String(state.coins)){ce.textContent=state.coins;const b=ce.parentElement;/* restart bump without a forced reflow */b.classList.remove('bump');requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('bump')))}const sc=String(state.coins);if($('bal').textContent!==sc)$('bal').textContent=sc;if($('skips').textContent!==String(state.skips))$('skips').textContent=state.skips;const L=Math.floor(state.totalEarned/10)+1,lt=tr(`เลเวล ${L} · สะสมรวม ${state.totalEarned} เหรียญ`,`Level ${L} · ${state.totalEarned} coins earned`),gk=state.totalEarned+'|'+state.lang;if($('lvl').textContent!==lt)$('lvl').textContent=lt;{const lb=$('lvbar');if(lb)lb.style.width=(state.totalEarned%10)*10+'%';const rs=$('r-sub'),nx=10-state.totalEarned%10,t2=tr(`เลเวล ${L} · อีก ${nx} เหรียญถึงเลเวลถัดไป`,`Level ${L} · ${nx} coin${nx>1?'s':''} to next level`);if(rs&&rs.textContent!==t2)rs.textContent=t2}const g=$('lvg');if(g.dataset.k!==gk){g.dataset.k=gk;g.innerHTML=gauge((state.totalEarned%10)/10,112,12,'var(--coin)')+`<b>Lv ${L}</b>`}}
 
 /* ui helpers */
 let confirmResolve=null;
@@ -1538,9 +1752,9 @@ const sound={ctx:null,play(freqs){
 /* theme */
 const mq=matchMedia('(prefers-color-scheme: dark)');
 function applyTheme(){
-  const dark=true;/* dark-only app */state.theme='dark';
+  const th=state.theme||'light',dark=th==='dark'||(th==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.dataset.theme=dark?'dark':'light';
-  document.querySelector('meta[name=theme-color]').content='#050906';applyA11y();
+  document.querySelector('meta[name=theme-color]').content=dark?'#000000':'#F2F2F7';applyA11y();applyAccent&&applyAccent();document.querySelectorAll('#s-theme button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===th));
 }
 /* Universal design: text size, high contrast, reduce motion, text labels on icons */
 const ZOOMS=[.9,1,1.15,1.3];
@@ -1621,16 +1835,18 @@ const fcats=()=>[...FCATS,...state.focus.cats.map(c=>[c.id,c.name,c.e||'⭐','#9
 const fCat=id=>fcats().find(c=>c[0]===id)||['x','โฟกัส','🎯','#9BB0C9'];
 const mmss=ms=>{const t=Math.max(0,Math.ceil(ms/1000));return pad(Math.floor(t/60))+':'+pad(t%60)};
 let ftick=null,fSel=null,fMin=25;
-function renderFocus(){
+function renderFocus(){focusPrep();
   const t=today(),ss=state.focus.sessions,td=ss.filter(x=>x.d===t),per={};
   td.forEach(x=>per[x.c]=(per[x.c]||0)+x.m);
   $('f-min').textContent=td.reduce((a,x)=>a+x.m,0);
   const days=[6,5,4,3,2,1,0].map(i=>{const d=addDays(t,-i);return[d,ss.filter(x=>x.d===d).reduce((a,x)=>a+x.m,0)]}),mx=Math.max(1,...days.map(x=>x[1]));
-  $('f-week').innerHTML=days.map(([d,m])=>`<div title="${m} ${tr('นาที','min')}"><i class="${m?'':'z'}" style="height:${Math.max(3,Math.round(m/mx*26))}px"></i>${WD[parse(d).getDay()]}</div>`).join('');
-  $('f-grid').innerHTML=fcats().map(c=>`<div class="fw1"><button class="fc" style="--c:${c[3]}" data-hold="${esc(c[0])}" aria-label="${tr('เริ่มโฟกัส','Start focus')}: ${esc(c[1])}"><span class="fe">${esc(c[2])}</span><span class="fb"><span><span class="fn">${esc(c[1])}</span><span class="fm">${per[c[0]]?per[c[0]]+tr(' นาที',' min'):''}</span></span></span></button>${c[4]?`<button class="fx" data-act="rmFcat" data-id="${esc(c[0])}" aria-label="${tr('ลบโหมด','Delete mode')} ${esc(c[1])}">×</button>`:''}</div>`).join('');
-  updateRun();renderForest();renderFocusPhotos(td);
+  $('f-week').innerHTML=days.map(([d,m])=>`<div class="${d===t?'on':''}"><em>${m||''}</em><i><b style="height:${Math.round(m/mx*100)}%"></b></i><small>${WD[parse(d).getDay()]}</small></div>`).join('');$('f-week').setAttribute('role','img');$('f-week').setAttribute('aria-label',tr('นาทีโฟกัส 7 วันล่าสุด: ','Focus minutes, last 7 days: ')+days.map(([d,m])=>`${dlabel(d)} ${m}`).join(', '));
+  {const tm=td.reduce((a,x)=>a+x.m,0),ns=td.filter(x=>x.m>0).length;$('f-sub').textContent=tr(`วันนี้ ${tm} นาที · ${ns} รอบ`,`${tm} min today · ${ns} session${ns===1?'':'s'}`)}
+  const run=!!state.focusRun;$('f-grid').innerHTML=fcats().map(c=>`<button class="fchip" data-act="fPick" data-id="${esc(c[0])}" aria-pressed="${c[0]===fSel}"${run&&c[0]!==fSel?' aria-disabled="true"':''}><span aria-hidden="true">${esc(c[2])}</span>${esc(tn(c[1]))}</button>${c[4]&&c[0]===fSel&&!run?`<button class="fchip fx" data-act="rmFcat" data-id="${esc(c[0])}" aria-label="${tr('ลบโหมด','Delete mode')} ${esc(c[1])}">×</button>`:''}`).join('')+`<button class="fchip fadd" data-act="addFcat" aria-label="${tr('เพิ่มโหมดโฟกัส','Add focus mode')}">+</button>`;
+  updateRun();renderForest();renderFocusPhotos(td);renderFocusUI();
 }
-function updateRun(){const r=state.focusRun,b=$('f-run');b.hidden=!r;if(r){const c=fCat(r.c);b.textContent=`${c[2]} ${tr('กำลังโฟกัส','Focusing:')} ${c[1]} · ${mmss(fLeft())}${r.end?'':tr(' (พัก)',' (paused)')} — ${tr('แตะเพื่อเปิด','tap to open')}`}}
+function focusPrep(){const r=state.focusRun;if(r)fSel=r.c;else if(!fcats().some(c=>c[0]===fSel))fSel=fcats()[0][0];if(!r&&!fDone&&!fDead)fMin=state.focus.min;const c=fCat(fSel);$('fo-title').textContent=tn(c[1])}
+function updateRun(){const r=state.focusRun,b=$('f-run');b.hidden=true;if(r){const c=fCat(r.c);b.textContent=`${c[2]} ${tr('กำลังโฟกัส','Focusing:')} ${c[1]} · ${mmss(fLeft())}${r.end?'':tr(' (พัก)',' (paused)')} — ${tr('แตะเพื่อเปิด','tap to open')}`}}
 function fLeft(){const r=state.focusRun;return r?(r.end?Math.max(0,r.end-Date.now()):r.left):fMin*60000}
 /* cartoon apple tree: leafy canopy clusters pop in as the session runs; apples (red or green, picked per round) appear near the end */
 const AP_C={y:['#F2C14E','#B8860B'],r:['#E23A3A','#A9232A'],g:['#C4E04E','#86A92B']};
@@ -1646,21 +1862,21 @@ function renderFocusUI(){
   $('fo-time').textContent=mmss(left);$('fo-ring').style.strokeDashoffset=565.5*(1-(total?left/total:1));
   $('fo-dur').hidden=$('fo-gr').hidden=!!r;renderFocusPh();
   if(!r){const g=fGrace(),dk=fMin+'|'+g;if($('fo-dur').dataset.k!==dk){$('fo-dur').dataset.k=dk;
-    $('fo-dur').innerHTML=[15,25,45,60].map(m=>`<button data-act="fdur" data-id="${m}" aria-pressed="${m===fMin}">${m} min</button>`).join('');
+    $('fo-dur').innerHTML=[15,25,45,60].map(m=>`<button data-act="fdur" data-id="${m}" aria-pressed="${m===fMin}">${m}<span class="vh"> ${tr('นาที','min')}</span></button>`).join('');
     $('fo-grace').innerHTML=[[10000,tr('10 วิ','10 s')],[60000,tr('1 นาที','1 min')],[0,tr('ไม่หยุด','Never')]].map(([v,l])=>`<button data-act="fgrace" data-id="${v}" aria-pressed="${v===g}">${l}</button>`).join('')}}
-  $('fo-stop').hidden=!r;$('fo-go').textContent=!r?tr('เริ่มโฟกัส','Start'):r.end?tr('พักชั่วคราว','Pause'):tr('ทำต่อ','Resume');
+  $('fo-stop').hidden=!r;{const lb=!r?tr('เริ่มโฟกัส','Start'):r.end?tr('พักชั่วคราว','Pause'):tr('ทำต่อ','Resume'),k=(r&&r.end?'p':'s')+lb;if($('fo-go').dataset.k!==k){$('fo-go').dataset.k=k;$('fo-go').innerHTML=(r&&r.end?'<svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5h3v13H8zM13 5.5h3v13h-3z"/></svg>':'<svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>')+`<span class="vh">${lb}</span>`}}$('fo-stop').textContent=tr('หยุด','Stop');
   $('fo-msg').textContent=fDead&&!r?tr('หยุดโฟกัสแล้ว เพราะออกจากแอประหว่างโฟกัส · กดค้างเพื่อเริ่มใหม่','Focus stopped because you left the app · long-press to start again'):fDone&&!r?tr('โฟกัสครบแล้ว · แนบรูปได้ หรือกดค้างเพื่อเริ่มใหม่','Session complete · attach a photo or long-press to start again'):!r?(fGrace()?tr('กดค้างที่วงเพื่อเริ่ม · อยู่ในแอประหว่างโฟกัส','Long-press the timer to start · stay in the app while you focus'):tr('กดค้างที่วงเพื่อเริ่ม','Long-press the timer to start')):r.end?tr('กำลังโฟกัส… กดค้างที่วงเพื่อพัก','Focusing… long-press the timer to pause'):tr('พักอยู่ · กดค้างที่วงเพื่อทำต่อ','Paused · long-press the timer to resume');
 }
 function openFocus(id){
   const r=state.focusRun;fDone=false;fDead=false;fSel=r?r.c:id;fMin=state.focus.min;
-  const c=fCat(fSel);$('fo-title').textContent=c[2]+' '+c[1];renderFocusUI();$('d-focus').showModal();
+  const c=fCat(fSel);$('fo-title').textContent=tn(c[1]);if(tab!=='focus')setTab('focus');renderFocus();
 }
 function startTick(){clearInterval(ftick);ftick=setInterval(()=>{
   const r=state.focusRun;if(!r){clearInterval(ftick);document.title='HabitFlow';return}
   if(r.away)return;
   if(r.end&&r.end<=Date.now()){finishFocus();return}
   document.title=(r.end?mmss(fLeft())+' · ':'')+'HabitFlow';
-  if($('d-focus').open)renderFocusUI();updateRun()},500)}
+  if(tab==='focus')renderFocusUI();updateRun()},500)}
 /* leaving the app while focusing (not paused) for longer than the grace time stops the session */
 const fGrace=()=>state.focus.grace===undefined?10000:state.focus.grace;
 document.addEventListener('visibilitychange',()=>{const r=state.focusRun;if(!r||!r.end)return;
@@ -1670,7 +1886,7 @@ function fBack(){const r=state.focusRun;if(!r||!r.away)return;const a=r.away;del
   if(r.end<=a+G){finishFocus();return}
   killTree()}
 function killTree(){const r=state.focusRun;if(!r)return;if(r.photos&&r.photos.length)logFocus(0);state.focus.trees.push({d:today(),c:r.c,m:Math.round(r.total/60000),dead:1});
-  state.focusRun=null;fDead=true;fDone=false;clearInterval(ftick);document.title='HabitFlow';save();renderFocus();if($('d-focus').open)renderFocusUI();
+  state.focusRun=null;fDead=true;fDone=false;clearInterval(ftick);document.title='HabitFlow';save();renderFocus();
   toast(tr('หยุดโฟกัสแล้ว เพราะออกจากแอประหว่างโฟกัส','Focus stopped — you left the app during focus'),true)}
 function renderForest(){const el=$('f-forest');if(!el)return;const t=today(),all=state.focus.trees,td=all.filter(x=>x.d===t),ok=td.filter(x=>!x.dead).length,dd=td.length-ok,tot=all.filter(x=>!x.dead).length,MAX=30;
   el.innerHTML=`<div class="fh"><b>${UI.apple} ${tr('ป่าของวันนี้','Today\'s forest')}</b><small>${tr(`${ok} ต้น${dd?` · เหี่ยว ${dd}`:''} · รวม ${tot} ต้น`,`${ok} tree${ok===1?'':'s'}${dd?` · ${dd} withered`:''} · ${tot} total`)}</small></div>`+
@@ -1739,7 +1955,7 @@ function renderTier(){
 }
 const RC=2*Math.PI*52;
 function setRing(pct){
-  $('hpct').textContent=pct+'%';$('hbarw').setAttribute('aria-valuenow',pct);requestAnimationFrame(()=>{$('hbar').style.transform=`scaleX(${pct/100})`});
+  $('hpct').textContent=pct+'%';{const g=$('pring');if(g)g.setAttribute('stroke-dasharray',`${(94.25*pct/100).toFixed(2)} 94.25`)}$('hbarw').setAttribute('aria-valuenow',pct);requestAnimationFrame(()=>{$('hbar').style.transform=`scaleX(${pct/100})`});
   $('hbarw').setAttribute('aria-label',tr(`ความคืบหน้าวันนี้ ${pct}%`,`Today's progress ${pct}%`));
 }
 const PTOD={read:'night',learn:'day',english:'day',review:'night',plan:'morning',target:'day',nophone:'night',check:'night',water:'day',weight:'morning',zzz:'night',smoke:'day',money:'night',save:'day',ai:'day',rocket:'day',cardio:'morning',sleep:'night',mind:'morning',run:'morning'};
@@ -1751,9 +1967,9 @@ function renderHabits(){renderFix();
   const n=list.filter(h=>done(h,sel)).length,pct=list.length?Math.round(n/list.length*100):0;
   setFlame();
   setGreet();
-  $('day-title').textContent=sel===today()?tr('แผนวันนี้','Today\'s plan'):sel===addDays(today(),-1)?tr('แผนเมื่อวาน','Yesterday\'s plan'):tr('แผนของวันนั้น','Plan for this day');
+  $('day-title').textContent=list.length?tr(`${n} จาก ${list.length}`,`${n} of ${list.length}`):tr('ยังไม่มีกิจวัตร','No habits yet');
   setRing(pct);
-  $('day-sub').textContent=list.length?tr(`ทำแล้ว ${n} จาก ${list.length} กิจวัตร`,`${n} of ${list.length} habits done`):tr('เพิ่มกิจวัตรแรกเพื่อเริ่มต้น','Add your first habit to get started');
+  {const need=flameNeed(),left=Math.max(0,need-n);$('day-sub').textContent=!list.length?tr('เพิ่มกิจวัตรแรกเพื่อเริ่มต้น','Add your first habit to get started'):n>=list.length?tr('ทำครบทุกกิจวัตรแล้ว เก่งมาก','All habits done · nice work'):tr('กิจวัตรที่ทำแล้ว','habits done')+(sel===today()&&left?tr(` · อีก ${left} อย่างได้ไฟ`,` · ${left} more for a flame`):'')}
   $('habits').classList.toggle('anim',animList);animList=false;
   const L=state.homeLayout||'card';
   if(L==='card'||!list.length)$('habits').innerHTML=list.length?list.map((h,i)=>{const v=val(h,sel),ok=v>=h.target,p=Math.min(100,Math.round(v/h.target*100)),j=popId===h.id,multi=h.target>1,u=esc(tn(h.unit||'ครั้ง')).toLowerCase();
@@ -1782,9 +1998,9 @@ function renderHomeMood(){const el=$('hc-mood');if(!el)return;const t=today(),d=
   const days=selWeek(),pts=days.map((x,i)=>{const e=state.moods[x];return e&&MOODS[e.m]?{i,d:x,m:e.m,p:MOODP[e.m]}:null}),rec=pts.filter(Boolean);
   const X=i=>30+i*40+20,Y=v=>8+(100-v)*.84,avg=rec.length?Math.round(rec.reduce((a,q)=>a+q.p,0)/rec.length):0;
   const aria=rec.length?tr('อารมณ์สัปดาห์นี้: ','Mood this week: ')+rec.map(q=>`${dlabel(q.d)} ${mName(q.m)} ${q.p}%`).join(', '):tr('ยังไม่มีบันทึกอารมณ์สัปดาห์นี้','No moods recorded this week');
-  el.innerHTML=`<div class="hch"><h2 id="hm-h">${tr('อารมณ์','Mood')}</h2><button class="lnk" data-act="goTab" data-id="mood">${tr('ดูทั้งหมด','See all')}</button></div>
+  el.innerHTML=`<div class="hch"><h2 id="hm-h">${d===t?tr('วันนี้รู้สึกยังไง?','How are you feeling?'):tr('วันนั้นรู้สึกยังไง?','How did you feel?')}</h2><button class="lnk" data-act="goTab" data-id="mood">${tr('ดูทั้งหมด','See all')}</button></div>
   <p class="hq" id="hm-q">${d===t?tr('วันนี้รู้สึกยังไง?','How are you feeling today?'):tr('วันนั้นรู้สึกยังไง?','How did you feel that day?')}</p>
-  <div class="hmo" role="group" aria-labelledby="hm-q">${Object.keys(MOODS).map(k=>`<button data-act="hMood" data-id="${k}" aria-pressed="${ck===k}"><span class="mf">${face(k,36)}</span><span class="ml">${mName(k)}</span></button>`).join('')}</div>
+  <div class="hmo" role="group" aria-labelledby="hm-h">${Object.keys(MOODS).map(k=>`<button data-act="hMood" data-id="${k}" aria-pressed="${ck===k}"><span class="mf">${face(k,36)}</span><span class="ml">${mName(k)}</span></button>`).join('')}</div>
   <div class="hsub"><b>${tr('อารมณ์สัปดาห์นี้','Your week')}</b><small>${rec.length?tr(`บันทึก ${rec.length} วัน · เฉลี่ย ${avg}%`,`${rec.length} day${rec.length>1?'s':''} recorded · avg ${avg}% pleasant`):tr('ยังไม่มีบันทึก','No entries yet')}</small></div>
   <div class="mplot"><svg viewBox="0 0 310 100" role="img" aria-label="${esc(aria)}"><g class="grid">${[100,50,0].map(v=>`<line x1="30" x2="310" y1="${Y(v)}" y2="${Y(v)}"/><text x="0" y="${Y(v)+3}">${v}%</text>`).join('')}</g>${rec.length>1?`<path class="ln" d="${rec.map((q,j)=>(j?'L':'M')+X(q.i)+' '+Y(q.p).toFixed(1)).join(' ')}"/>`:''}${rec.map(q=>`<circle class="pt${q.d===d?' sel':''}" cx="${X(q.i)}" cy="${Y(q.p).toFixed(1)}" r="4.5"/>`).join('')}</svg>
   <div class="mdays" aria-hidden="true">${days.map((x,i)=>{const q=pts[i],dt=parse(x);return `<span class="${x===d?'on':''}${x>t?' fu':''}"><small>${WD[dt.getDay()]}</small><b>${dt.getDate()}</b><i>${q?face(q.m,22):'<em></em>'}</i><small>${q?q.p+'%':'–'}</small></span>`}).join('')}</div></div>`}
@@ -1832,7 +2048,39 @@ const MI=[['#F1DDB4','#D9825B',U('<path d="M12 3c1 3.5 5 5.6 5 10a5 5 0 0 1-10 0
 const num=(v,l,i)=>`<div style="background:color-mix(in srgb,${MI[i][1]} 15%,var(--surf));border-color:transparent"><span><strong style="color:${MI[i][1]}">${v}</strong><small>${l}</small></span><span class="mc" style="background:${MI[i][0]};color:${MI[i][1]}">${MI[i][2]}</span></div>`;
 
 /* ===== Stats · Habit Radar style ===== */
-function renderStats(){
+let insR='week';const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const INSR={week:['สัปดาห์','Week'],month:['เดือน','Month'],year:['ปี','Year']};
+function insDays(){const t=today(),d=parse(t);if(insR==='week')return [6,5,4,3,2,1,0].map(i=>addDays(t,-i));
+  if(insR==='month'){const n=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();return [...Array(n)].map((_,i)=>ymd(new Date(d.getFullYear(),d.getMonth(),i+1)))}
+  return [...Array(12)].map((_,m)=>ymd(new Date(d.getFullYear(),m,1)))}
+const dayPct=d=>{const hs=active();return hs.length?Math.round(hs.filter(h=>done(h,d)).length/hs.length*100):0};
+function monthDays(y,m){const n=new Date(y,m+1,0).getDate();return [...Array(n)].map((_,i)=>ymd(new Date(y,m,i+1)))}
+function renderInsights(){const el=$('ins');if(!el)return;const t=today(),td=parse(t),days=insDays(),yr=insR==='year';
+  const buckets=days.map(d=>{if(!yr)return {d,lab:parse(d),days:[d]};const x=parse(d);return {d,lab:x,days:monthDays(x.getFullYear(),x.getMonth())}});
+  const vals=buckets.map(b=>{const past=b.days.filter(d=>d<=t);return past.length?Math.round(past.reduce((a,d)=>a+dayPct(d),0)/past.length):null});
+  const past=vals.filter(v=>v!==null),comp=past.length?Math.round(past.reduce((a,v)=>a+v,0)/past.length):0;
+  const st=streaks(d=>dayDone(d));
+  const f=x=>state.lang==='en'?`${x.getDate()} ${ML[x.getMonth()].slice(0,3)}`:`${x.getDate()} ${MS[x.getMonth()]}`;
+  $('ins-sub').textContent=insR==='week'?`${f(parse(days[0]))} – ${f(parse(days[6]))}`:insR==='month'?`${ML[td.getMonth()]} ${td.getFullYear()+(state.lang==='en'?0:543)}`:String(td.getFullYear()+(state.lang==='en'?0:543));
+  const lab=(b,i)=>yr?MS[b.lab.getMonth()].slice(0,state.lang==='en'?1:3):insR==='week'?WD[b.lab.getDay()]:([1,8,15,22,29].includes(b.lab.getDate())?b.lab.getDate():'');
+  const cur=b=>yr?b.lab.getMonth()===td.getMonth():b.d===t;
+  const bars=buckets.map((b,i)=>{const v=vals[i];return `<div class="${cur(b)?'on':''}${v===null?' fu':''}"><i><b style="height:${v||0}%"></b></i><small>${lab(b,i)}</small></div>`}).join('');
+  const aria=tr('ทำกิจวัตรสำเร็จ: ','Habits completed: ')+buckets.map((b,i)=>`${yr?ML[b.lab.getMonth()]:dlabel(b.d)} ${vals[i]===null?'–':vals[i]+'%'}`).join(', ');
+  /* mood line */
+  const mv=buckets.map(b=>{const ps=b.days.map(d=>state.moods[d]).filter(e=>e&&MOODS[e.m]).map(e=>MOODP[e.m]);return ps.length?Math.round(ps.reduce((a,v)=>a+v,0)/ps.length):null});
+  const n=buckets.length,W=300,X=i=>n===1?W/2:8+i*(W-16)/(n-1),Y=v=>8+(100-v)*.64,pts=mv.map((v,i)=>v===null?null:[X(i),Y(v)]).filter(Boolean);
+  const mrec=mv.filter(v=>v!==null),mavg=mrec.length?Math.round(mrec.reduce((a,v)=>a+v,0)/mrec.length):0;
+  const hd=[],nd=[];Object.entries(state.moods).forEach(([d,e])=>{if(!e||!MOODS[e.m]||d>t)return;(dayPct(d)>=50?hd:nd).push(MOODP[e.m])});
+  const av=a=>a.reduce((x,y)=>x+y,0)/a.length,ins=hd.length>=2&&nd.length>=2?(av(hd)-av(nd)>=8?tr('วันที่ทำกิจวัตรได้ครึ่งหนึ่งขึ้นไป อารมณ์มักจะดีกว่า','Your mood tends to be better on days you finish half your habits or more'):tr('ยังไม่เห็นความต่างของอารมณ์ระหว่างวันที่ทำกับไม่ได้ทำกิจวัตร','No clear mood difference yet between busy and quiet habit days')):tr('บันทึกอารมณ์ต่อไปเรื่อยๆ เพื่อดูว่ากิจวัตรช่วยให้อารมณ์ดีขึ้นไหม','Keep logging moods to see whether your habits lift them');
+  el.innerHTML=`<div class="seg iseg" role="group" aria-label="${tr('ช่วงเวลา','Time range')}">${Object.entries(INSR).map(([k,v])=>`<button data-act="insR" data-id="${k}" aria-pressed="${k===insR}">${tr(...v)}</button>`).join('')}</div>
+  <div class="kpis"><div class="kpi"><small>${tr('ทำสำเร็จ','Completion')}</small><b>${comp}%</b></div><div class="kpi"><small>${tr('ต่อเนื่องสูงสุด','Best streak')}</small><b>${tr(`${st.best} วัน`,`${st.best} day${st.best===1?'':'s'}`)}</b></div></div>
+  <section class="hc"><div class="hch"><h2>${tr('กิจวัตรที่ทำ','Habits done')}</h2><button class="lnk" data-act="insGo" data-id="ins-hab">${tr('รายละเอียด','Details')}</button></div>
+   <div class="ibars${n>12?' dense':''}" role="img" aria-label="${esc(aria)}">${bars}</div></section>
+  <section class="hc"><div class="hch"><h2>${tr('อารมณ์','Mood')}</h2><button class="lnk" data-act="insGo" data-id="mood-cal">${tr('ปฏิทิน','Calendar')}</button></div>
+   <p class="hcm">${mrec.length?tr(`บันทึก ${mrec.length} ${yr?'เดือน':'วัน'} · เฉลี่ย ${mavg}%`,`${mrec.length} ${yr?'month':'day'}${mrec.length>1?'s':''} logged · avg ${mavg}% pleasant`):tr('ยังไม่มีบันทึกอารมณ์ในช่วงนี้','No moods logged in this range')}</p>
+   <svg class="iline" viewBox="0 0 ${W} 74" role="img" aria-label="${esc(tr('อารมณ์: ','Mood: ')+buckets.map((b,i)=>`${yr?ML[b.lab.getMonth()]:dlabel(b.d)} ${mv[i]===null?'–':mv[i]+'%'}`).join(', '))}"><line x1="0" x2="${W}" y1="${Y(50)}" y2="${Y(50)}"/>${pts.length>1?`<path d="${pts.map((q,j)=>(j?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' ')}"/>`:''}${pts.map(q=>`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${n>12?3:4}"/>`).join('')}</svg>
+   <p class="hcm ins2">${ins}</p></section>`}
+function renderStats(){renderInsights();
   const el=$('stats'),hs=active(),t=today(),v=state.radarView||'grid';$('r-yr').textContent=parse(t).getFullYear();
   document.querySelector('.rtitle').innerHTML=tr('สัญญาณ<em>ระยะยาว</em>','The <em>long</em> signal');
   
@@ -1887,7 +2135,7 @@ function renderDetail(){
 /* habit form */
 function renderIconPicker(){
   const cust=formIcon.startsWith('e:');
-  $('f-icons').innerHTML=Object.keys(ICONS).map(k=>`<button type="button" data-act="formIcon" data-id="${k}" aria-pressed="${k===formIcon}" aria-label="${tr('ไอคอน','Icon')} ${k}"><span class="tile" style="background:none;width:auto;height:auto">${ico(k)}</span></button>`).join('')
+  $('f-icons').innerHTML=Object.keys(ICONS).map(k=>`<button type="button" data-act="formIcon" data-id="${k}" aria-pressed="${k===formIcon}" aria-label="${tr('ไอคอน','Icon')} ${Object.keys(ICONS).indexOf(k)+1}"><span class="tile" style="background:none;width:auto;height:auto">${ico(k)}</span></button>`).join('')
    +`<label class="emo${cust?' on':''}" title="${tr('ใส่อีโมจิเอง','Your own emoji')}"><input id="f-emo" inputmode="text" enterkeyhint="done" autocomplete="off" value="${cust?esc(icon(formIcon)):''}" aria-label="${tr('ใส่อีโมจิเอง','Type your own emoji')}"><span class="emo-ph">${cust?'':'＋'}</span></label>`;
   const inp=$('f-emo');
   inp.addEventListener('input',()=>{const e=firstEmoji(inp.value);inp.value=e;
@@ -2024,7 +2272,7 @@ const JQ=[['วันนี้มีอะไรดี ๆ เกิดขึ้
 function renderTool(){
   const k=toolName,b=$('tl-body');$('tl-title').textContent=(k==='journal'||k==='notes')?tr('บันทึกและโน้ต','Journal & notes'):tr(...TOOLT[k]);
   renderTool_(k,b);
-  if((k==='journal'||k==='notes')&&toolEdit===null)b.insertAdjacentHTML('afterbegin',`<div class="seg tsw" role="group" aria-label="${tr('บันทึกหรือโน้ต','Journal or notes')}"><button data-act="toolSw" data-id="journal" aria-pressed="${k==='journal'}">Journal</button><button data-act="toolSw" data-id="notes" aria-pressed="${k==='notes'}">Notes</button></div>`)}
+  if((k==='journal'||k==='notes')&&toolEdit===null)b.insertAdjacentHTML('afterbegin',`<div class="seg tsw" role="group" aria-label="${tr('บันทึกหรือโน้ต','Journal or notes')}"><button data-act="toolSw" data-id="journal" aria-pressed="${k==='journal'}">${tr('บันทึกประจำวัน','Journal')}</button><button data-act="toolSw" data-id="notes" aria-pressed="${k==='notes'}">${tr('โน้ต','Notes')}</button></div>`)}
 function renderTool_(k,b){
   $('tl-add').hidden=k==='overview'||k==='journal'||toolEdit!==null;$('tl-add').textContent='+ '+tr('เพิ่ม','Add');
   if(k==='notes'){
@@ -2279,10 +2527,10 @@ const canAddHabit=()=>{if(isPro()||active().length<FREE_HABITS)return true;openV
 const histOK=iso=>isPro()||iso>=addDays(today(),-FREE_DAYS);
 const renderPro=()=>{applyAccent();const v=$('s-vipsub');if(v)v.textContent=isPro()?vipLabel():tr('แพ็กเกจฟรี · แตะเพื่อดู VIP','Free plan · tap to see VIP');const r=$('s-vipr');if(r)r.classList.toggle('on',isPro())};
 /* premium theme colours */
-const ACCENTS=[['green',['เขียว','Green'],'#6ED3AA','#7EE0B8',0],['ocean',['ฟ้าทะเล','Ocean'],'#5BB8F5','#8CCFFF',1],['violet',['ม่วง','Violet'],'#B9A0F5','#CDB9FF',1],['sunset',['พระอาทิตย์ตก','Sunset'],'#F5A35B','#FFC08A',1],['rose',['ชมพู','Rose'],'#F58BB0','#FFB0CB',1]];
-function applyAccent(){const a=ACCENTS.find(x=>x[0]===state.accent&&(!x[4]||isPro()))||ACCENTS[0],r=document.documentElement.style;
-  if(a[0]==='green'){r.removeProperty('--acc');r.removeProperty('--accT')}else{r.setProperty('--acc',a[2]);r.setProperty('--accT',a[3])}
-  const el=$('s-accent');if(el)el.innerHTML=ACCENTS.map(([k,n,c,,lk])=>{const locked=lk&&!isPro();return `<button data-act="accent" data-id="${k}" aria-pressed="${a[0]===k}" aria-label="${tr(...n)}${locked?' (VIP)':''}" style="--sw:${c}"><i></i>${locked?'<span class="lk">'+UI.lock+'</span>':''}</button>`}).join('')}
+const ACCENTS=[['blue',['ฟ้า','Blue'],'#007AFF','#0062CC','#0A84FF','#409CFF',0],['green',['เขียว','Green'],'#34C759','#1B7F37','#30D158','#30D158',0],['ocean',['ฟ้าทะเล','Teal'],'#30B0C7','#0B7285','#40C8E0','#40C8E0',1],['violet',['ม่วง','Violet'],'#AF52DE','#8A2FBA','#BF5AF2','#D08CF7',1],['sunset',['ส้ม','Orange'],'#FF9500','#A35400','#FF9F0A','#FF9F0A',1],['rose',['ชมพู','Pink'],'#FF2D55','#C8102E','#FF375F','#FF7A93',1]];
+function applyAccent(){const a=ACCENTS.find(x=>x[0]===state.accent&&(!x[6]||isPro()))||ACCENTS[0],r=document.documentElement.style,dk=document.documentElement.dataset.theme==='dark';
+  r.setProperty('--acc',dk?a[4]:a[2]);r.setProperty('--accT',dk?a[5]:a[3]);r.setProperty('--accF',dk?a[4]:a[3]);
+  const el=$('s-accent');if(el)el.innerHTML=ACCENTS.map(([k,n,c,,,,lk])=>{const locked=lk&&!isPro();return `<button data-act="accent" data-id="${k}" aria-pressed="${a[0]===k}" aria-label="${tr(...n)}${locked?' (VIP)':''}" style="--sw:${c}"><i></i>${locked?'<span class="lk">'+UI.lock+'</span>':''}</button>`}).join('')}
 /* the VIP sheet */
 let vipSel='3m',vipWhy='',vipMsg='';
 const VIP_WHY={habits:[`แพ็กเกจฟรีมีกิจวัตรรายวันได้สูงสุด ${FREE_HABITS} อย่าง`,`The Free plan includes up to ${FREE_HABITS} daily habits.`],history:[`แพ็กเกจฟรีเก็บประวัติย้อนหลัง ${FREE_DAYS} วัน`,`The Free plan keeps the last ${FREE_DAYS} days of history.`],stats:['สถิติและรายงานขั้นสูงเป็นส่วนหนึ่งของ VIP','Advanced statistics and reports are part of VIP.'],themes:['สีธีมพิเศษเป็นส่วนหนึ่งของ VIP','Premium theme colours are part of VIP.'],more:['รวมหลายโหมดกิจวัตรพร้อมกันได้ด้วย VIP','Combine more than one habit mode with VIP.']};
@@ -2295,7 +2543,7 @@ function renderVip(){const b=$('vip-body'),P=VIP_PLANS.find(x=>x.id===vipSel)||V
   <button class="btn pri vbuy" data-act="vipBuy">${pro?tr('เพิ่มเวลา','Add time'):tr('ดำเนินการต่อ','Continue')} · ฿${P.price}</button>
   <p class="vmsg" id="vip-msg" aria-live="polite">${esc(vipMsg)}</p>`}
   <table class="vcmp"><thead><tr><th scope="col"><span class="vh">${tr('ฟีเจอร์','Feature')}</span></th><th scope="col">${tr('ฟรี','Free')}</th><th scope="col">${UI.crown} VIP</th></tr></thead><tbody>
-   ${row(tr('กิจวัตรรายวัน','Daily habits & routines'),tr(`สูงสุด ${FREE_HABITS}`,`Up to ${FREE_HABITS}`),tr('ไม่จำกัด','Unlimited'))}${row(tr('ติดตามกิจวัตรและความคืบหน้า','Habit tracking & progress'),true,true)}${row(tr('สถิติและรายงาน','Statistics & reports'),tr('พื้นฐาน','Basic'),tr('ขั้นสูง','Advanced'))}${row(tr('ประวัติ','History'),tr(`${FREE_DAYS} วัน`,`${FREE_DAYS} days`),tr('ไม่จำกัด','Unlimited'))}${row(tr('ธีมและการปรับแต่ง','Themes & customisation'),tr('1 สี','1 colour'),tr('ทุกสี','All colours'))}${row(tr('ฟีเจอร์พิเศษสำหรับ VIP','Exclusive VIP features'),false,tr('แอปเปิลทองและอื่นๆ','Golden apples & more'))}</tbody></table>
+   ${row(tr('กิจวัตรรายวัน','Daily habits & routines'),tr(`สูงสุด ${FREE_HABITS}`,`Up to ${FREE_HABITS}`),tr('ไม่จำกัด','Unlimited'))}${row(tr('ติดตามกิจวัตรและความคืบหน้า','Habit tracking & progress'),true,true)}${row(tr('สถิติและรายงาน','Statistics & reports'),tr('พื้นฐาน','Basic'),tr('ขั้นสูง','Advanced'))}${row(tr('ประวัติ','History'),tr(`${FREE_DAYS} วัน`,`${FREE_DAYS} days`),tr('ไม่จำกัด','Unlimited'))}${row(tr('ธีมและการปรับแต่ง','Themes & customisation'),tr('2 สี','2 colours'),tr('ทุกสี','All colours'))}${row(tr('ฟีเจอร์พิเศษสำหรับ VIP','Exclusive VIP features'),false,tr('แอปเปิลทองและอื่นๆ','Golden apples & more'))}</tbody></table>
   <p class="vfine">${tr('แพ็กเกจ 1 เดือนและ 3 เดือนหมดอายุเองเมื่อครบกำหนด ไม่มีการต่ออายุอัตโนมัติ · VIP ตลอดชีพไม่มีวันหมดอายุ','1 Month and 3 Months plans end automatically when the time is up — no auto-renewal. Lifetime VIP never expires.')}</p>
   ${pro?'':`<button class="link vrest" data-act="vipRestore">${tr('ซื้อ VIP แล้ว? กู้คืนการซื้อ','Already bought VIP? Restore purchase')}</button>`}`}
 const VIP_SOON=()=>tr('ระบบชำระเงินที่ปลอดภัยจะเปิดเร็วๆ นี้ · ยังไม่มีการตัดเงินใดๆ','Secure checkout opens soon. Account sign-in and payment will be added next — nothing has been charged.');
@@ -2323,8 +2571,7 @@ function fixFlame(){const o=fixOffer();if(!o||!o.can)return;o.days.forEach(d=>st
   if(window.confetti&&document.documentElement.dataset.motion!=='reduce')confetti({particleCount:50,spread:60,origin:{y:.25},colors:TIERS[tierOf(flames())].c});
   toast(tr(`กู้ไฟสำเร็จ! 🔥 ${flames()} วัน`,`Flame restored! 🔥 ${flames()} days`))}
 /* on Today the flame/coins/settings sit beside the title (saves vertical space) */
-function placeTools(t){const tools=document.querySelector('.tools'),top=document.querySelector('.top');if(!tools)return;
-  if(t==='habits'){$('thr').appendChild(tools);top.classList.add('slimtop')}else{top.querySelector('.bar').appendChild(tools);top.classList.remove('slimtop')}}
+function placeTools(t){const tools=document.querySelector('.tools');if(!tools)return;if(tools.parentElement!==$('thr'))$('thr').appendChild(tools);const w=$('week'),f=$('fixcard');if(w&&f&&w.nextElementSibling!==f)f.parentElement.insertBefore(w,f)}
 
 /* ===== First-run onboarding: Google sign-in (optional) → choose habit mode ===== */
 const GLOGO='<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2.1 5.1-4.4 6.7v5.5h7.1c4.2-3.8 6.5-9.5 6.5-16.2z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41.1 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.3c-.4-1.3-.7-2.8-.7-4.3s.3-3 .7-4.3V14H4.5C3 17 2 20.4 2 24s1 7 2.5 10l7.3-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.1 29.9 2 24 2 15.5 2 8.1 6.9 4.5 14l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg>';
@@ -2372,7 +2619,7 @@ function onbStart(){if(!onbPick.size){onbSay(tr('เลือกอย่าง�
   if(!state.habits.length)setTimeout(()=>ACT.addHabit(),350);else toast(tr(`พร้อมแล้ว! เริ่มจาก ${state.habits.length} กิจวัตร 🌱`,`All set! Starting with ${state.habits.length} habits 🌱`));
 }
 /* one consistent back button for every submenu */
-(()=>{const BK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span>Back</span>';
+(()=>{const BK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span>กลับ</span>';
   ['d-profile','d-habits','d-tool','d-reset','d-remind','d-google'].forEach(id=>{const d=$(id);if(!d)return;const h=d.querySelector('.dh');if(!h)return;
     const old=[...h.querySelectorAll('.ib')];const act=(old.find(b=>b.dataset.act==='toolBack')||old[0]||{}).dataset?.act||'close';old.forEach(b=>b.remove());h.querySelectorAll('span[style*="width:36px"]').forEach(x=>x.remove());
     const b=document.createElement('button');b.className='pgback dback';b.dataset.act=act;b.innerHTML=BK;h.insertBefore(b,h.firstChild);
@@ -2403,7 +2650,7 @@ const RESETS=[
  ['groups','#4A87B5',RI('<rect x="5" y="5" width="6" height="6" rx="1.5"/><rect x="13" y="5" width="6" height="6" rx="1.5"/><rect x="5" y="13" width="6" height="6" rx="1.5"/><rect x="13" y="13" width="6" height="6" rx="1.5"/>'),['รีเซ็ตหมวดหมู่','Reset Groups'],['ลบหมวดหมู่ทั้งหมด และนำกิจวัตรออกจากหมวดหมู่','Delete all groups and remove group assignments from your habits.']],
  ['all','#E5544B',RI('<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>'),['รีเซ็ตข้อมูลทั้งหมด','Reset Everything'],['กลับเป็นค่าเริ่มต้นทั้งหมด รวมถึงโปรไฟล์และการตั้งค่า','Restore everything to defaults, including your profile and settings.']]];
 function renderReset(){
-  $('rs-title').textContent='Start over or reset';
+  $('rs-title').textContent=tr('เริ่มใหม่หรือรีเซ็ต','Start over or reset');
   $('rs-body').innerHTML=`<div class="rwarn">${tr('การกระทำเหล่านี้จะลบข้อมูลอย่างถาวร และย้อนกลับไม่ได้','These actions delete your data permanently. They cannot be undone.')}</div><div class="rlist">${RESETS.map(([k,c,ic,t,d])=>`<button class="ropt" data-act="rst" data-id="${k}"><span class="ri" style="background:${c}">${ic}</span><span class="rt"><b>${tr(...t)}</b><small>${tr(...d)}</small></span><span class="chev">›</span></button>`).join('')}</div>`;
 }
 async function doReset(k){
@@ -2424,14 +2671,14 @@ const HOME_SVG=IC('<rect x="4" y="4" width="16" height="16" rx="4" stroke-width=
 function setTab(t){{const to=arguments[0],sub=['rewards','focus'].includes(to);if(!sub)backTo=null;else if(to!==tab&&!backTo)backTo=tab;}placeTools(arguments[0]);
   tab=t;['habits','stats','rewards','mood','focus'].forEach(k=>{$('tab-'+k).hidden=k!==t;const n=$('n-'+k);t===k?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current')});
   $('week').hidden=t!=='habits';if(t==='habits'){animList=true;renderHabits()}
-  if(t==='stats')renderStats();if(t==='mood'){moodPick=null;moodDay=today();renderMood()}if(t==='rewards')renderRewards();if(t==='focus')renderFocus();if(scrollY>0)window.scrollTo({top:0,behavior:'instant'});
+  if(t==='stats'){renderStats();moodPick=null;moodDay=today();renderMood()}if(t==='mood'){setTab('stats');requestAnimationFrame(()=>{const e=$('mood-h');e&&e.scrollIntoView({block:'start'})});return}if(t==='rewards')renderRewards();if(t==='focus')renderFocus();if(scrollY>0)window.scrollTo({top:0,behavior:'instant'});
 }
-function renderAll(){renderProfile();renderWeek();renderGroups();renderHabits();renderRewards();renderSettings();if(tab==='stats')renderStats();moodPick=null;if(tab==='mood')renderMood();save()}
+function renderAll(){renderProfile();renderWeek();renderGroups();renderHabits();renderRewards();renderSettings();if(tab==='stats'){renderStats();renderMood()}moodPick=null;save()}
 
 const ACT={
-  tab:setTab,home:()=>setTab('habits'),editH:id=>openHabitForm(id),tgt:d=>{$('f-target').value=Math.max(1,Math.min(999,(parseInt($('f-target').value)||1)+ +d))},mmonth:n=>{const d=new Date(moodMonth.y,moodMonth.m+ +n,1);moodMonth={y:d.getFullYear(),m:d.getMonth()};moodCal()},startF:id=>openFocus(id),openRun:()=>openFocus(),openVip:()=>openVip(),vipPick:k=>{vipSel=k;vipMsg='';renderVip();const b=document.querySelector(`.vplan[data-id="${k}"]`);b&&b.focus()},
+  tab:setTab,insR:k=>{insR=k;renderInsights();haptic();const b=document.querySelector(`#ins [data-id="${k}"]`);b&&b.focus()},insGo:id=>{const e=$(id);if(e){e.scrollIntoView({behavior:'smooth',block:'start'})}},home:()=>setTab('habits'),editH:id=>openHabitForm(id),tgt:d=>{$('f-target').value=Math.max(1,Math.min(999,(parseInt($('f-target').value)||1)+ +d))},mmonth:n=>{const d=new Date(moodMonth.y,moodMonth.m+ +n,1);moodMonth={y:d.getFullYear(),m:d.getMonth()};moodCal()},startF:id=>openFocus(id),openRun:()=>openFocus(),openVip:()=>openVip(),vipPick:k=>{vipSel=k;vipMsg='';renderVip();const b=document.querySelector(`.vplan[data-id="${k}"]`);b&&b.focus()},
   vipBuy:()=>{vipMsg=VIP_SOON();const m=$('vip-msg');if(m)m.textContent=vipMsg;haptic()},vipRestore:()=>{vipMsg=tr('การกู้คืนต้องมีบัญชี · ระบบเข้าสู่ระบบจะมาพร้อมระบบชำระเงิน','Restoring needs an account — sign-in arrives together with checkout.');const m=$('vip-msg');if(m)m.textContent=vipMsg},
-  accent:k=>{const a=ACCENTS.find(x=>x[0]===k);if(!a)return;if(a[4]&&!isPro()){openVip('themes');return}state.accent=k;save();applyAccent();haptic()},
+  accent:k=>{const a=ACCENTS.find(x=>x[0]===k);if(!a)return;if(a[6]&&!isPro()){openVip('themes');return}state.accent=k;save();applyAccent();haptic()},
   fgrace:v=>{state.focus.grace=+v;save();renderFocusUI();haptic()},
   fdur:v=>{if(!state.focusRun){fDone=false;fDead=false;fMin=+v;state.focus.min=fMin;renderFocusUI()}},
   goF:()=>{const r=state.focusRun;
@@ -2441,6 +2688,7 @@ const ACT={
   stopF:async()=>{if(!state.focusRun)return;if(!await ask(tr('หยุดโฟกัส? เวลาที่ทำไปแล้ว (ถ้าเกิน 5 นาที) จะถูกบันทึก','Stop focusing? Time so far (5+ min) will be saved'),tr('หยุด','Stop')))return;
     const r=state.focusRun;if(!r)return;const m=Math.floor((r.total-fLeft())/60000);if(m>=5)logFocus(m);else if(r.photos&&r.photos.length)logFocus(0);
     state.focusRun=null;clearInterval(ftick);document.title='HabitFlow';save();renderFocus();renderFocusUI();toast(m>=5?tr(`บันทึก ${m} นาที`,`Saved ${m} min`):tr('ยกเลิกแล้ว','Cancelled'))},
+  fPick:id=>{if(state.focusRun){toast(tr('หยุดโฟกัสก่อนเปลี่ยนโหมด','Stop the current session to switch modes'));return}fSel=id;fDone=false;fDead=false;renderFocus();haptic();const b=document.querySelector(`#f-grid [data-id="${CSS.escape(id)}"]`);b&&b.focus()},
   addFcat:()=>{$('fc-name').value='';$('fc-e').value='⭐';$('d-fcat').showModal();$('fc-name').focus()},
   saveFcat:()=>{const n=$('fc-name').value.trim();if(!n){toast(tr('กรุณากรอกชื่อโหมด','Please enter a mode name'),true);return}
     state.focus.cats.push({id:'c_'+Date.now(),name:n,e:$('fc-e').value.trim()||'⭐'});save();$('d-fcat').close();renderFocus();toast(tr('เพิ่มโหมดแล้ว','Mode added'))},
@@ -2489,7 +2737,7 @@ const ACT={
     addReward(t,Math.max(1,parseInt($('r-cost').value)||5),$('r-emoji').value.trim()||'🎁');$('d-reward').close()},
   rmReward:async id=>{if(await ask(tr('ลบรางวัลนี้ออกจากรายการ?','Remove this reward?'),tr('ลบ','Delete'))){state.rewards=state.rewards.filter(r=>r.id!==id);state.tomb[id]=Date.now();save();renderRewards()}},
   settings:()=>{renderSettings();$('d-settings').showModal()},
-  theme:()=>{state.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';save();applyTheme()},
+  theme:k=>{state.theme=['light','dark','system'].includes(k)?k:'light';save();applyTheme();haptic()},
   weekStart:v=>{state.startWeekOnSunday=v==='1';save();renderSettings();renderWeek();if(tab==='stats')renderStats()},
   sound:v=>{state.soundEnabled=v==='1';save();renderSettings()},
   toggleSound:()=>{state.soundEnabled=!state.soundEnabled;save();renderSettings();sound.play([660])},
@@ -2497,7 +2745,7 @@ const ACT={
   pickAv:()=>$('av-file').click(),
   profile:()=>{renderSettings();$('d-profile').showModal()},
   goSettings:()=>{$('d-profile').close();renderSettings();$('d-settings').showModal()},
-  lang:v=>{if(state.lang===v)return;state.lang=v;applyLang();save();renderAll();if(tab==='focus')renderFocus();if($('d-focus').open){$('fo-title').textContent=(fCat(fSel)[2]||'')+' '+fCat(fSel)[1];renderFocusUI()}if($('d-detail').open)renderDetail();toast(v==='en'?'Language: English':'ภาษา: ไทย')},
+  lang:v=>{if(state.lang===v)return;state.lang=v;applyLang();save();renderAll();if(tab==='focus')renderFocus();if($('d-detail').open)renderDetail();toast(v==='en'?'Language: English':'ภาษา: ไทย')},
   rmAv:()=>{state.profile.avatar='';save();renderProfile();toast(tr('ลบรูปโปรไฟล์แล้ว','Photo removed'))},
   attachPh:id=>{openNote(id);if(notePh.length<3)$('nt-file').click()},
   addGroup:()=>{const g=$('s-newgroup').value.trim();if(!g)return;if(state.groups.includes(g)){toast('มีหมวดหมู่นี้แล้ว',true);return}
