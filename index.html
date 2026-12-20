@@ -1385,6 +1385,33 @@ dialog.drag{transition:none!important}
 
 @media (prefers-reduced-motion:reduce){html body #habits *,html body #habits.anim>*,html body #habits .plus,html body #habits .tile,html body #habits path,html body .lck,html body #hc-mood .mf,html body main>section,html body main>section *{animation:none!important;transition:none!important}}
 html[data-motion=reduce] body #habits *,html[data-motion=reduce] body #habits.anim>*,html[data-motion=reduce] body #habits path,html[data-motion=reduce] body .lck,html[data-motion=reduce] body #hc-mood .mf,html[data-motion=reduce] body main>section,html[data-motion=reduce] body main>section *{animation:none!important;transition:none!important}
+
+/* ---- bug sweep fixes ---- */
+html[data-theme=light],html:not([data-theme=dark]){--coin:#8A6500;--calk:72%}
+html[data-theme=dark]{--calk:100%}
+.vcmp td.v{color:var(--coin)!important}
+#tab-rewards .cost,.cost{color:var(--coin)!important}
+.wk i{color:var(--ink)!important;background:color-mix(in srgb,var(--c) 18%,var(--surf))!important}
+.wk i.on{color:#fff!important;background:color-mix(in srgb,var(--c) var(--calk),#000)!important}
+html[data-theme=dark] .wk i.on{color:#000!important;background:var(--c)!important}
+.hb.ok .plus .pl,.lck.on .pl{color:#fff}
+html:not([data-theme=dark]) #hc-hab .hb.ok .plus,html:not([data-theme=dark]) .lck.on{background:color-mix(in srgb,var(--c) var(--calk),#000)!important;border-color:transparent!important}
+/* large text / narrow screens */
+#tab-habits .thead{flex-wrap:wrap}
+#tab-habits .thl{flex:1 1 150px;min-width:0}
+#t-title{white-space:nowrap}
+.lrow,.ltile{min-width:0;max-width:100%}
+.lrow .lgo{min-width:0}
+.wk{flex-wrap:wrap!important;row-gap:4px}
+#tab-rewards #rewards .item.rw{flex-wrap:wrap}
+#tab-rewards #rewards .item.rw>div{flex:1 1 150px!important;min-width:0}
+#tab-rewards #rewards .item.rw .t{overflow-wrap:anywhere}
+#tab-rewards #rewards .item.rw .btn{margin-left:auto}
+html[data-theme=light],html:not([data-theme=dark]){--calt:#fff}
+html[data-theme=dark]{--calt:#000}
+html[data-theme=dark] #hc-hab .hb.ok .plus,html[data-theme=dark] .lck.on,html[data-theme=dark] .hb.ok .plus .pl{color:#000!important}
+#tab-habits .week .day.fu{opacity:.45;cursor:default}
+.seg button{min-width:44px}
 </style>
 </head>
 <body>
@@ -1527,7 +1554,7 @@ html[data-motion=reduce] body #habits *,html[data-motion=reduce] body #habits.an
   <div class="dh"><h3 id="dhs-title">กิจวัตรของฉัน</h3><button class="ib" data-act="close" aria-label="ปิด"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="db">
     <p class="hhint">ลากที่ ≡ เพื่อจัดลำดับ · แตะเพื่อแก้ไข</p>
-    <div class="grp"><div id="s-habits"></div><button class="set" data-act="addHabit"><span class="row sl"><span class="si" style="background:var(--acc)"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span style="color:var(--acc);font-weight:500">เพิ่มกิจวัตร</span></span></button></div>
+    <div class="grp"><div id="s-habits"></div><button class="set" data-act="addHabit"><span class="row sl"><span class="si" style="background:var(--acc)"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span style="color:var(--accT);font-weight:500">เพิ่มกิจวัตร</span></span></button></div>
   </div>
 </dialog>
 
@@ -1697,12 +1724,12 @@ const PRESETS={'ของรางวัลเล็ก ๆ':[['Favorite Coffee'
 'รางวัลดี ๆ':[['Order Takeout',20,'🍜'],['Movie Night',25,'🎬'],['A New Book',30,'📚'],['Night Out with Friends',30,'🍻'],['Lazy Day Off',35,'🏖️'],['Massage',40,'💆'],['Board Game Night',25,'🎲'],['Fresh Flowers',30,'🌷'],['Brunch Out',35,'🥞']],
 'รางวัลใหญ่':[['Day Trip',50,'🚗'],['Fancy Dinner',60,'🍽️'],['New Outfit',60,'👔'],['Theme Park Day',70,'🎢'],['New Sneakers',80,'👟'],['Concert Ticket',90,'🎤'],['Spa Day',65,'🧖'],['Cooking Class',75,'🍳'],['New Backpack',70,'🎒']],
 'รางวัลในฝัน':[['Weekend Getaway',180,'✈️'],['Smart Watch',200,'⌚'],['Nice Headphones',220,'🎧'],['Game Console',250,'🕹️'],['New Phone',300,'📱'],['Dream Trip',360,'🌍'],['Camera',280,'📷'],['Bicycle',320,'🚲'],['Laptop Upgrade',400,'💻']]};
-const DEF={version:VER,theme:'system',soundEnabled:true,hapticEnabled:true,lang:'th',profile:{name:'',avatar:''},coins:10,skips:0,startWeekOnSunday:true,selectedDate:'2026-10-23',selectedGroup:'All',
+const DEF={version:VER,theme:'system',soundEnabled:true,hapticEnabled:true,lang:'th',profile:{name:'',avatar:''},coins:10,skips:0,startWeekOnSunday:true,selectedDate:'',selectedGroup:'All',
  groups:['สุขภาพ','การงาน','พัฒนาตนเอง'],selectedVectorKey:'weight',
- habits:[{id:'h1',title:'Lift Weights',iconKey:'weight',color:'indigo',target:1,unit:'Times',group:'สุขภาพ',archived:false,logs:{'2026-10-23':1}},
- {id:'h2',title:'Cardio',iconKey:'cardio',color:'rose',target:1,unit:'Times',group:'สุขภาพ',archived:false,logs:{'2026-10-23':0}},
- {id:'h3',title:'Sleep Early',iconKey:'sleep',color:'amber',target:1,unit:'Times',group:'สุขภาพ',archived:false,logs:{'2026-10-23':0}},
- {id:'h4',title:'Drink Water',iconKey:'water',color:'sky',target:1,unit:'Times',group:'สุขภาพ',archived:false,logs:{'2026-10-23':1}}],
+ habits:[{id:'h1',title:'Lift Weights',iconKey:'weight',color:'indigo',target:1,unit:'Times',group:'สุขภาพ',archived:false,logs:{}},
+ {id:'h2',title:'Cardio',iconKey:'cardio',color:'rose',target:1,unit:'Times',group:'สุขภาพ',archived:false,logs:{}},
+ {id:'h3',title:'Sleep Early',iconKey:'sleep',color:'amber',target:1,unit:'Times',group:'สุขภาพ',archived:false,logs:{}},
+ {id:'h4',title:'Drink Water',iconKey:'water',color:'sky',target:1,unit:'Times',group:'สุขภาพ',archived:false,logs:{}}],
  rewards:[{id:'r1',title:'Favorite Coffee',cost:7,emoji:'☕'},{id:'r2',title:'Movie Night',cost:25,emoji:'🎬'}],claimedRewards:[]};
 
 function normalize(p){
@@ -1842,7 +1869,7 @@ function renderWeek(){renderTHead();
   const ws=weekStart(sel),t=today();
   let h=`<button class="wb" data-act="week" data-id="-7" aria-label="${tr('สัปดาห์ก่อน','Previous week')}">‹</button>`;
   for(let i=0;i<7;i++){const d=addDays(ws,i),dt=parse(d);
-    h+=`<button class="day${d===t?' today':''}" data-act="pick" data-id="${d}" aria-pressed="${d===sel}" aria-label="${dlabel(d)}"><span>${WD[dt.getDay()]}</span><b>${dt.getDate()}</b><i class="dd${dayDone(d)?' on':''}"></i></button>`}
+    h+=`<button class="day${d===t?' today':''}${d>t?' fu':''}" data-act="pick" data-id="${d}" aria-pressed="${d===sel}" aria-label="${dlabel(d)}"${d>t?' aria-disabled="true"':''}><span>${WD[dt.getDay()]}</span><b>${dt.getDate()}</b><i class="dd${dayDone(d)?' on':''}"></i></button>`}
   $('week').innerHTML=h+`<button class="wb" data-act="week" data-id="7" aria-label="${tr('สัปดาห์ถัดไป','Next week')}">›</button>`;
 }
 /* English-only: built-in group names are stored in Thai, shown in English */
@@ -2086,7 +2113,7 @@ function coinFly(n){if(document.documentElement.dataset.motion==='reduce'||match
   const el=document.createElement('div');el.className='cfly';el.setAttribute('aria-hidden','true');el.innerHTML=`+${n} <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#F5C35C"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#C98A0C" stroke-width="1.6"/></svg>`;
   el.style.left=pt[0]+'px';el.style.top=(pt[1]-18)+'px';document.body.appendChild(el);setTimeout(()=>el.remove(),750)}
 function bump(id){
-  const h=state.habits.find(x=>x.id===id);if(!h)return;
+  const h=state.habits.find(x=>x.id===id);if(!h)return;if(sel>today()){sel=today();renderWeek();renderHabits();return}
   const v=val(h,sel);popFrom=Math.min(100,Math.round(v/h.target*100));const wasP=perfect(sel);
   if(v>=h.target){h.logs[sel]=v-1;pay(-1);toast(tr('ยกเลิกแล้ว (-1 เหรียญ)','Undone (-1 coin)'))}
   else{h.logs[sel]=v+1;
@@ -2113,12 +2140,12 @@ function calendar(y,m,level){
   const heads=(state.startWeekOnSunday?[0,1,2,3,4,5,6]:[1,2,3,4,5,6,0]).map(i=>`<span>${WD[i]}</span>`).join('');
   let cells='<b></b>'.repeat(off);
   for(let d=1;d<=n;d++){const ds=`${y}-${pad(m+1)}-${pad(d)}`,[l,c,tc]=level(ds);
-    cells+=`<b class="${ds===t?'now':''}" style="${l?`background:${c};color:${tc||'#fff'}`:''}${ds>t?';color:var(--mute)':''}">${d}</b>`}
+    cells+=`<b class="${ds===t?'now':''}" style="${l?`background:${tc?c:`color-mix(in srgb,${c} var(--calk),#000)`};color:${tc||'var(--calt)'}`:''}${ds>t?';color:var(--mute)':''}">${d}</b>`}
   return `<div class="cal">${heads}${cells}</div>`;
 }
 const monthNav=(y,m,act)=>`<div class="mnav"><b>${ML[m]} ${y}</b><button class="ib" data-act="${act}" data-id="-1" aria-label="${tr('เดือนก่อน','Previous month')}">‹</button><button class="ib" data-act="${act}" data-id="1" aria-label="${tr('เดือนถัดไป','Next month')}">›</button></div>`;
 const MI=[['#F1DDB4','#D9825B',U('<path d="M12 3c1 3.5 5 5.6 5 10a5 5 0 0 1-10 0c0-2.6 1.4-4 2.5-5.4.3 1.6 1 2.6 2 3 0-2.8.5-5.4.5-7.6z"/>')],['#E6D6F5','#8E62D9','↗'],['#C5CCFB','#4B5BD6','◕'],['#C9EBDD','#3E9B76','✓'],['#F7E9B0','#C98F12','★'],['#F7CFD3','#D6454F','!']];
-const num=(v,l,i)=>`<div style="background:color-mix(in srgb,${MI[i][1]} 15%,var(--surf));border-color:transparent"><span><strong style="color:${MI[i][1]}">${v}</strong><small>${l}</small></span><span class="mc" style="background:${MI[i][0]};color:${MI[i][1]}">${MI[i][2]}</span></div>`;
+const num=(v,l,i)=>`<div style="background:color-mix(in srgb,${MI[i][1]} 15%,var(--surf));border-color:transparent"><span><strong style="color:color-mix(in srgb,${MI[i][1]} 65%,var(--ink))">${v}</strong><small>${l}</small></span><span class="mc" style="background:${MI[i][0]};color:${MI[i][1]}">${MI[i][2]}</span></div>`;
 
 /* ===== Stats · Habit Radar style ===== */
 let insR='week';const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
@@ -2767,7 +2794,7 @@ const ACT={
     state.focus.cats.push({id:'c_'+Date.now(),name:n,e:$('fc-e').value.trim()||'⭐'});save();$('d-fcat').close();renderFocus();toast(tr('เพิ่มโหมดแล้ว','Mode added'))},
   rmFcat:async id=>{if(await ask(tr('ลบโหมดนี้? ประวัติเวลาโฟกัสยังอยู่','Delete this mode? Focus history is kept'),tr('ลบ','Delete'))){state.focus.cats=state.focus.cats.filter(c=>c.id!==id);save();renderFocus()}},note:id=>openNote(id),noteAt:(id,el)=>openNote(id,el.dataset.d),pickPh:()=>$('nt-file').click(),rmPh:i=>{notePh.splice(+i,1);renderPh()},
   saveNote:()=>{const t=$('nt-text').value.trim();if(!t&&!notePh.length)delete noteH.notes[noteD];else noteH.notes[noteD]={text:t,photos:[...notePh]};
-    save();$('d-note').close();renderHabits();if($('d-detail').open)renderDetail();toast(tr('บันทึกแล้ว','Saved'))},pickMood:k=>{moodPick=k;renderMoodGrid()},moodDay:d=>{moodDay=d;moodPick=null;renderMood();document.querySelector('#tab-mood').scrollIntoView({behavior:'smooth'})},saveMood:()=>{if(!moodPick){toast(tr('เลือกอารมณ์ก่อน','Pick a mood first'),true);return}state.moods[moodDay||today()]={m:moodPick,note:$('mood-note').value.trim(),t:new Date().toISOString()};save();renderMood();toast(tr('บันทึกอารมณ์แล้ว','Mood saved'))},pick:d=>{if(d===sel)return;sel=d;animList=true;renderWeek();renderHabits()},
+    save();$('d-note').close();renderHabits();if($('d-detail').open)renderDetail();toast(tr('บันทึกแล้ว','Saved'))},pickMood:k=>{moodPick=k;renderMoodGrid()},moodDay:d=>{moodDay=d;moodPick=null;renderMood();document.querySelector('#tab-mood').scrollIntoView({behavior:'smooth'})},saveMood:()=>{if(!moodPick){toast(tr('เลือกอารมณ์ก่อน','Pick a mood first'),true);return}state.moods[moodDay||today()]={m:moodPick,note:$('mood-note').value.trim(),t:new Date().toISOString()};save();renderMood();toast(tr('บันทึกอารมณ์แล้ว','Mood saved'))},pick:d=>{if(d>today())return;if(d===sel)return;sel=d;animList=true;renderWeek();renderHabits()},
   week:n=>{sel=addDays(sel,+n);animList=true;renderWeek();renderHabits();if(tab==='stats')renderStats()},
   group:g=>{state.selectedGroup=g;store.set(KEY,JSON.stringify(state));renderGroups();renderHabits()},
   toolGo:k=>{toolName=k;toolEdit=null;renderTool()},
@@ -2884,9 +2911,9 @@ $('s-newgroup').addEventListener('keydown',e=>{if(e.key==='Enter')ACT.addGroup()
 $('s-file').addEventListener('change',e=>{
   const f=e.target.files[0];if(!f)return;const r=new FileReader();
   r.onload=async()=>{e.target.value='';let p;try{p=JSON.parse(r.result);if(!p||!Array.isArray(p.habits))throw 0}catch(err){toast(tr('ไฟล์สำรองไม่ถูกต้อง','Invalid backup file'),true);return}
-    const c=await ask(tr('กู้คืนข้อมูลจากไฟล์นี้อย่างไร?','How should this backup be restored?\nMerge keeps everything you have and adds the file\'s data. Replace overwrites all current data.'),'Merge','Replace');
-    if(c===true){mergeState(normalize(p));save();renderAll();buzz();toast('Data merged ✓');return}
-    if(c===false&&await ask('Replace all current data with this file? This cannot be undone.','Replace')){state=normalize(p);sel=today();save();applyTheme();renderAll();toast('Data restored ✓')}};
+    const c=await ask(tr('กู้คืนข้อมูลจากไฟล์นี้อย่างไร?','How should this backup be restored?\nMerge keeps everything you have and adds the file\'s data. Replace overwrites all current data.'),tr('รวมข้อมูล','Merge'),tr('แทนที่','Replace'));
+    if(c===true){mergeState(normalize(p));save();renderAll();buzz();toast(tr('รวมข้อมูลแล้ว ✓','Data merged ✓'));return}
+    if(c===false&&await ask(tr('แทนที่ข้อมูลทั้งหมดด้วยไฟล์นี้? ย้อนกลับไม่ได้','Replace all current data with this file? This cannot be undone.'),tr('แทนที่','Replace'))){state=normalize(p);sel=today();save();applyTheme();renderAll();toast(tr('กู้คืนข้อมูลแล้ว ✓','Data restored ✓'))}};
   r.readAsText(f);
 });
 
