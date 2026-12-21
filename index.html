@@ -1412,6 +1412,12 @@ html[data-theme=dark]{--calt:#000}
 html[data-theme=dark] #hc-hab .hb.ok .plus,html[data-theme=dark] .lck.on,html[data-theme=dark] .hb.ok .plus .pl{color:#000!important}
 #tab-habits .week .day.fu{opacity:.45;cursor:default}
 .seg button,.set .seg button,.set.lay .seg button{min-width:44px!important}
+
+/* button-label mode: pill with icon + word side by side */
+html[data-labels=on] #hc-hab .plus{width:auto!important;min-width:76px!important;height:44px!important;border-radius:22px!important;padding:0 14px!important;display:inline-flex!important;flex-direction:row!important;align-items:center;justify-content:center;gap:6px}
+html[data-labels=on] #hc-hab .plus .pl{display:inline!important;font-size:14px!important;font-weight:600!important;line-height:1;order:2;color:inherit}
+html[data-labels=on] #hc-hab .plus svg{width:18px!important;height:18px!important;order:1}
+.pring .fg{transition:stroke-dasharray 400ms var(--ease-out),opacity 150ms}
 </style>
 </head>
 <body>
@@ -2050,7 +2056,7 @@ function renderTier(){
 }
 const RC=2*Math.PI*52;
 function setRing(pct){
-  $('hpct').textContent=pct+'%';{const g=$('pring');if(g)g.setAttribute('stroke-dasharray',`${(94.25*pct/100).toFixed(2)} 94.25`)}$('hbarw').setAttribute('aria-valuenow',pct);requestAnimationFrame(()=>{$('hbar').style.transform=`scaleX(${pct/100})`});
+  $('hpct').textContent=pct+'%';{const g=$('pring');if(g){g.setAttribute('stroke-dasharray',`${(94.25*pct/100).toFixed(2)} 94.25`);g.style.opacity=pct>0?1:0}}$('hbarw').setAttribute('aria-valuenow',pct);requestAnimationFrame(()=>{$('hbar').style.transform=`scaleX(${pct/100})`});
   $('hbarw').setAttribute('aria-label',tr(`ความคืบหน้าวันนี้ ${pct}%`,`Today's progress ${pct}%`));
 }
 const PTOD={read:'night',learn:'day',english:'day',review:'night',plan:'morning',target:'day',nophone:'night',check:'night',water:'day',weight:'morning',zzz:'night',smoke:'day',money:'night',save:'day',ai:'day',rocket:'day',cardio:'morning',sleep:'night',mind:'morning',run:'morning'};
